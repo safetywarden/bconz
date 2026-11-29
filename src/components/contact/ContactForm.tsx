@@ -30,6 +30,8 @@ const interestAreas = [
   "Technology Partnership",
   "Scientific Collaboration",
   "Data curation services",
+  "READi demo request",
+  "READi licence, installer or buyer",
   "Media or Speaking",
   "Other",
 ];
@@ -66,6 +68,12 @@ const initialFormState: ContactFormState = {
   botcheck: "",
 };
 
+/** Links such as /contact?interest=readi-demo pre-select the area of interest. */
+export const INTEREST_PRESETS: Record<string, string> = {
+  "readi-demo": "READi demo request",
+  "readi-support": "READi licence, installer or buyer",
+};
+
 const contactSuccessTitle = "Thank you for contacting BCONZ.";
 const contactSuccessMessage = "Our team will review your enquiry and contact you using the details provided.";
 const contactErrorMessage = "Unable to submit your enquiry. Please try again.";
@@ -74,11 +82,15 @@ function trimValue(value: string) {
   return value.trim();
 }
 
-export function ContactForm() {
+export function ContactForm({ interest }: { interest?: string } = {}) {
+  const preset = interest ? INTEREST_PRESETS[interest] : undefined;
+  const startState: ContactFormState = preset
+    ? { ...initialFormState, areaOfInterest: preset, sourcePage: "/readi" }
+    : initialFormState;
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState<ContactFormState>(initialFormState);
+  const [form, setForm] = useState<ContactFormState>(startState);
   const statusRef = useRef<HTMLDivElement>(null);
 
   const formStatus: FormStatusState = submitted ? "success" : loading ? "submitting" : errors.form ? "error" : "idle";
@@ -119,7 +131,8 @@ export function ContactForm() {
     setLoading(true);
     try {
       const organizationName = trimValue(form.organizationName);
-      const result = await submitWeb3Form(`[CONTACT] New BCONZ Website Enquiry \u2013 ${organizationName}`, {
+      const tag = form.areaOfInterest.startsWith("READi") ? "READi" : "CONTACT";
+      const result = await submitWeb3Form(`[${tag}] New BCONZ Website Enquiry \u2013 ${organizationName}`, {
         contactName: trimValue(form.contactName),
         organizationName,
         jobTitle: trimValue(form.jobTitle),
@@ -140,7 +153,7 @@ export function ContactForm() {
       }
 
       setSubmitted(true);
-      setForm(initialFormState);
+      setForm(startState);
     } catch {
       setErrors({ form: contactErrorMessage });
     } finally {

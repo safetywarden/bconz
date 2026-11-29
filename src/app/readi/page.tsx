@@ -53,7 +53,7 @@ export default function Page() {
                 Data readiness and de-identification, inside your hospital.
               </h1>
               <div className="flex flex-col gap-4 sm:flex-row">
-                <Button variant="primary" size="large" as="a" href="/contact">Request a demo</Button>
+                <Button variant="primary" size="large" as="a" href="/contact?interest=readi-demo#contact-form">Request a demo</Button>
                 <Button variant="secondary" size="large" as="a" href="/platform/readi">How READi works</Button>
               </div>
               <p className="text-sm leading-6 text-slate-600">BCONZ runs a guided demo for you, on synthetic data.</p>
@@ -89,7 +89,7 @@ export default function Page() {
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Already using READi?</h2>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {existing.map((e) => (
-                <Link key={e.label} href="/contact"
+                <Link key={e.label} href="/contact?interest=readi-support#contact-form"
                       className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400">
                   <p className="text-base font-semibold text-slate-950">{e.label} →</p>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{e.text}</p>

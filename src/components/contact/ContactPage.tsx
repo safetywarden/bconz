@@ -31,7 +31,7 @@ const contactOptions: { title: string; description: string; actionLabel?: string
   },
 ];
 
-export function ContactPage() {
+export function ContactPage({ interest }: { interest?: string } = {}) {
   return (
     <main>
       {/* Compact hero */}
@@ -78,7 +78,7 @@ export function ContactPage() {
             <Subheading>Provide basic details below. Please do not include patient-identifiable information in this general enquiry form.</Subheading>
           </div>
           <div id="contact-form" className="mt-8 w-full">
-            <ContactForm />
+            <ContactForm interest={interest} />
           </div>
         </Container>
       </Section>
