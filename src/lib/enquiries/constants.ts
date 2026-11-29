@@ -21,6 +21,8 @@ export const AREA_OF_INTEREST_OPTIONS = [
   "Technology Partnership",
   "Scientific Collaboration",
   "Data curation services",
+  "READi demo request",
+  "READi licence, installer or buyer",
   "Media or Speaking",
   "Other",
 ] as const;

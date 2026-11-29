@@ -8,12 +8,13 @@ const seo = getPageSeo("/contact");
 
 export const metadata = createMetadata(seo);
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ interest?: string | string[] }> }) {
+  const { interest } = await searchParams;
   return (
     <>
       <JsonLd id="ld-contact-page" data={webPageJsonLd("/contact", "ContactPage")} />
       <JsonLd id="ld-contact-breadcrumb" data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
-      <ContactPage />
+      <ContactPage interest={typeof interest === "string" ? interest : undefined} />
     </>
   );
 }
