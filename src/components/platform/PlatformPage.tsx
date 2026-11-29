@@ -8,7 +8,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 
 const flow = [
-  { step: "Assess", product: "HARM", text: "A data partner learns what its data can support — patients, follow-up, coding, identifiers." },
+  { step: "Assess", product: "READi", text: "A data partner learns what its data can support — patients, follow-up, coding, identifiers." },
   { step: "Discover", product: "PIA", text: "Research teams find the provider organisations most likely to hold the data they need." },
   { step: "Match", product: "DIA", text: "Stated research demand is matched to a specific dataset, with every need checked." },
   { step: "Deliver", product: "BCONZ", text: "Governed, institution-led collaboration takes the match to a research-ready dataset." },
@@ -25,7 +25,7 @@ const principles = [
   },
   {
     title: "Data stays where it is",
-    text: "HARM reads and counts inside the partner's environment. It has no network access and never writes patient values into its report.",
+    text: "READi reads and counts inside the partner's environment. It has no network access and never writes patient values into its report.",
   },
   {
     title: "Contacts with provenance",
@@ -39,8 +39,8 @@ const faqs = [
     a: "They are capabilities BCONZ operates with clients and data partners as part of a research collaboration. Contact us to arrange a demonstration or a pilot.",
   },
   {
-    q: "Does HARM send our data to BCONZ?",
-    a: "No. HARM runs on your own systems, blocks network use, and writes only aggregate counts to a report that you review before choosing whether to share it.",
+    q: "Does READi send our data to BCONZ?",
+    a: "No. READi runs on your own systems, blocks network use, and writes only aggregate counts to a report that you review before choosing whether to share it.",
   },
   {
     q: "What are the main real-world data sources?",
@@ -75,7 +75,7 @@ export function PlatformPage() {
                 make every step evidence-led.
               </p>
               <p className="text-base leading-7 text-slate-700">
-                <Link href="/platform/harm" className="font-semibold text-slate-950 underline underline-offset-4">HARM</Link> is a
+                <Link href="/platform/readi" className="font-semibold text-slate-950 underline underline-offset-4">READi</Link> is a
                 data readiness assessment that shows what a dataset can support.{" "}
                 <Link href="/platform/pia" className="font-semibold text-slate-950 underline underline-offset-4">PIA</Link> brings
                 evidence to clinical trial site selection and data partner identification.{" "}

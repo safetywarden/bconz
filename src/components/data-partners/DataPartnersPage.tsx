@@ -28,12 +28,12 @@ const programme = [
   },
 ];
 
-// Data curation services for hospitals and laboratories; only HARM is live so far.
+// Data curation services for hospitals and laboratories; only READi is live so far.
 const curation = [
   {
     title: "Data readiness assessment",
-    description: "HARM runs read-only inside your systems and shows what your data can support before anything is shared.",
-    href: "/platform/harm",
+    description: "READi runs read-only inside your systems and shows what your data can support before anything is shared.",
+    href: "/platform/readi",
     available: true,
   },
   {
@@ -203,7 +203,7 @@ export const dataPartnerFaqs = [
   {
     question: "What kinds of data can we contribute?",
     answer:
-      "Clinical and EHR data, medical imaging with reports, laboratory and molecular data, and biospecimen-linked data. Requirements differ by type; a HARM readiness assessment shows what your data can support.",
+      "Clinical and EHR data, medical imaging with reports, laboratory and molecular data, and biospecimen-linked data. Requirements differ by type; a READi readiness assessment shows what your data can support.",
   },
   {
     question: "Do we have to buy anything from BCONZ to take part?",
@@ -476,14 +476,14 @@ export function DataPartnersPage() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-teal-600">HARM readiness assessment</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-teal-600">READi readiness assessment</p>
               <p className="mt-3 text-xl font-semibold text-slate-950">Know what your data can support — without it leaving your systems</p>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                HARM runs read-only inside your environment and reports patients, longitudinal follow-up, coding
+                READi runs read-only inside your environment and reports patients, longitudinal follow-up, coding
                 and identifier columns. It blocks network use and writes only aggregate counts, which you review
                 before deciding whether to share.
               </p>
-              <a href="/platform/harm" className="mt-5 inline-flex text-sm font-semibold text-slate-950 underline underline-offset-4">Healthcare data readiness assessment</a>
+              <a href="/platform/readi" className="mt-5 inline-flex text-sm font-semibold text-slate-950 underline underline-offset-4">Healthcare data readiness assessment</a>
             </div>
             <div className="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-teal-600">DIA demand intelligence</p>

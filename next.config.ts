@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // pia.bconz.com is the PIA app; its copies of public pages belong on www.
   async redirects() {
     return [
+      // HARM was renamed READi; keep old links and search results working.
+      { source: "/platform/harm", destination: "/platform/readi", permanent: true },
       {
         source: "/:path((?!pia|api|_next)[^.]+)",
         has: [{ type: "host", value: "pia.bconz.com" }],

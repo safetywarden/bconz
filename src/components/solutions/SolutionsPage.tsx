@@ -228,7 +228,7 @@ export function SolutionsPage() {
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-teal-600">Powered by the BCONZ platform</p>
               <p className="mt-3 text-lg leading-7 text-slate-700">
                 Every engagement is backed by evidence: <strong className="text-slate-950">PIA</strong> finds the providers
-                likely to hold the data, <strong className="text-slate-950">HARM</strong> confirms what a dataset can support, and{" "}
+                likely to hold the data, <strong className="text-slate-950">READi</strong> confirms what a dataset can support, and{" "}
                 <strong className="text-slate-950">DIA</strong> maps where published research demand meets it.
               </p>
             </div>

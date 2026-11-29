@@ -17,7 +17,7 @@ const sitemapConfig: Record<
   "/data-partners": { changeFrequency: "monthly", priority: 0.9 },
   "/solutions": { changeFrequency: "monthly", priority: 0.8 },
   "/platform": { changeFrequency: "monthly", priority: 0.9 },
-  "/platform/harm": { changeFrequency: "monthly", priority: 0.8 },
+  "/platform/readi": { changeFrequency: "monthly", priority: 0.8 },
   "/platform/pia": { changeFrequency: "monthly", priority: 0.8 },
   "/platform/dia": { changeFrequency: "monthly", priority: 0.8 },
   "/insights": { changeFrequency: "monthly", priority: 0.7 },
