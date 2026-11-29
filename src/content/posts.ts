@@ -308,7 +308,7 @@ export const posts: Post[] = [
       {"h2": "2. Governance comes first"},
       {"ul": ["An institutional decision on whether and how data is shared.", "Ethics committee approval, or a waiver, for secondary use. Requirements vary by country.", "A check of what patients consented to.", "Compliance with data protection law, such as India's Digital Personal Data Protection Act 2023, HIPAA in the United States or GDPR in Europe. Take legal advice.", "A policy on permitted uses, for example no re-identification, no insurance underwriting and no onward resale."]},
       {"h2": "3. Know what you have"},
-      {"p": "Make an inventory: which modalities and tests, which years, what volumes, how much has reports, what clinical data links to it and how consistent the coding is. Most archives are messier than expected, with missing reports, mixed formats and duplicate patients. A [data readiness assessment](/platform/harm) shows what the data can support before anyone promises it to a buyer."},
+      {"p": "Make an inventory: which modalities and tests, which years, what volumes, how much has reports, what clinical data links to it and how consistent the coding is. Most archives are messier than expected, with missing reports, mixed formats and duplicate patients. A [data readiness assessment](/platform/readi) shows what the data can support before anyone promises it to a buyer."},
       {"h2": "4. De-identification"},
       {"p": "Headers, text burned into images, faces in head scans and free-text reports all need treatment ([our guide](/insights/de-identifying-medical-images)). Dates are usually shifted rather than removed, to keep timelines intact. The method should be documented and checked."},
       {"h2": "5. Choose a sharing model"},

@@ -6,7 +6,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { productBySlug, type ProductContent } from "@/content/platform";
 
-/** A single platform product page (HARM, PIA or DIA). */
+/** A single platform product page (READi, PIA or DIA). */
 export function ProductPage({ product: p }: { product: ProductContent }) {
   return (
     <main>

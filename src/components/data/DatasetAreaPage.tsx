@@ -90,7 +90,7 @@ export function DatasetAreaPage({ area: a }: { area: DatasetArea }) {
               <li>The de-identified dataset is prepared, quality-reviewed and delivered securely.</li>
             </ol>
             <p className="text-sm leading-6 text-slate-600">
-              Hold {a.name.toLowerCase()} data yourself? A <Link href="/platform/harm" className="font-semibold text-slate-950 underline underline-offset-4">healthcare data readiness assessment</Link> shows
+              Hold {a.name.toLowerCase()} data yourself? A <Link href="/platform/readi" className="font-semibold text-slate-950 underline underline-offset-4">healthcare data readiness assessment</Link> shows
               what it can support, and <Link href="/platform/dia" className="font-semibold text-slate-950 underline underline-offset-4">DIA</Link> shows who has published a need for it.
             </p>
           </div>

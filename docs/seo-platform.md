@@ -9,7 +9,7 @@ One page per search intent, so pages do not compete with each other:
 | Page | Primary query | Secondary queries |
 |---|---|---|
 | `/platform` | real world data platform / real world data companies | real world data sources, healthcare data for AI |
-| `/platform/harm` | data readiness assessment | …for AI, data readiness checklist, data governance readiness assessment, healthcare data readiness |
+| `/platform/readi` | data readiness assessment | …for AI, data readiness checklist, data governance readiness assessment, healthcare data readiness |
 | `/platform/pia` | clinical trial site selection | site selection criteria for clinical trials, clinical trial feasibility assessment, patient cohort identification |
 | `/platform/dia` | healthcare data monetization | who buys healthcare data, sell medical data, healthcare data marketplace, real world evidence data sources |
 
@@ -20,7 +20,7 @@ dominated by job searches ("healthcare data analyst jobs").
 
 - Title ≤ 52 characters before the " | BCONZ" suffix; description ≤ 155 characters.
 - Primary query in the H1, the first paragraph and at least one H2 — written as a sentence, not stuffed.
-- Each product page answers the query itself (e.g. HARM lists the actual readiness checklist).
+- Each product page answers the query itself (e.g. READi lists the actual readiness checklist).
 - Structured data: WebPage, BreadcrumbList, Service and FAQPage (FAQ answers match visible text).
 - Internal links use descriptive anchors ("healthcare data readiness assessment", not "learn more").
 - No performance figures or customer claims that cannot be substantiated.

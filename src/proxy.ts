@@ -30,6 +30,11 @@ export function proxy(request: NextRequest) {
   const host = (request.headers.get("host") || "").split(":")[0].toLowerCase();
   const isPiaCustomDomain = host === "pia.bconz.com";
 
+  // readi.bconz.com is the READi hub; its home page is /readi.
+  if (host === "readi.bconz.com" && pathname === "/") {
+    return NextResponse.rewrite(new URL("/readi", request.url));
+  }
+
   if (pathname === "/pia/login" || pathname === "/api/pia/session") {
     return NextResponse.next();
   }

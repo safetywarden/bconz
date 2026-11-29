@@ -1,7 +1,7 @@
 import { Icon } from "@/components/ui/icon";
 import { products } from "@/content/platform";
 
-/** Home-page summary of HARM, PIA and DIA, linking into /platform. */
+/** Home-page summary of READi, PIA and DIA, linking into /platform. */
 export function PlatformSection() {
   return (
     <section id="platform" className="bg-slate-50 py-20 sm:py-24">

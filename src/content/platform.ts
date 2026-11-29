@@ -1,16 +1,16 @@
 import type { IconName } from "@/components/ui/icon";
 
 /**
- * BCONZ platform content: HARM, PIA and DIA.
+ * BCONZ platform content: READi, PIA and DIA.
  *
  * Each product page targets one search intent (see docs/seo-platform.md):
- *   HARM -> "data readiness assessment"
+ *   READi -> "data readiness assessment"
  *   PIA  -> "clinical trial site selection"
  *   DIA  -> "healthcare data monetization"
  * Copy states only what the capabilities actually do. No performance figures.
  */
 
-export type PlatformSlug = "harm" | "pia" | "dia";
+export type PlatformSlug = "readi" | "pia" | "dia";
 
 export type ProductContent = {
   slug: PlatformSlug;
@@ -33,16 +33,17 @@ export type ProductContent = {
 
 export const products: ProductContent[] = [
   {
-    slug: "harm",
-    name: "HARM",
+    slug: "readi",
+    name: "READi",
     full: "Healthcare data readiness assessment",
     icon: "governance",
     audience: "For hospitals, laboratories and data partners",
     card: "A healthcare data readiness assessment that runs inside your own systems and shows what your data can support for research and AI — without the data leaving.",
     h1: "Healthcare data readiness assessment for research and AI",
     intro: [
-      "Before a hospital or laboratory enters a research data partnership, it needs to know what its data can actually support. HARM is BCONZ's data readiness assessment: it reads your data exports inside your own environment and produces a readiness report on patients, longitudinal follow-up, coding and identifiers.",
-      "It is read-only by design. HARM blocks network use in the tool itself, never copies or moves patient data, and never writes patient values into its report — so your IT and governance teams can verify the assessment is safe before anything is shared.",
+      "Before a hospital or laboratory enters a research data partnership, it needs to know what its data can actually support. READi is BCONZ's data readiness assessment: it reads your data exports inside your own environment and produces a readiness report on patients, longitudinal follow-up, coding and identifiers.",
+      "It is read-only by design. READi blocks network use in the tool itself, never copies or moves patient data, and never writes patient values into its report — so your IT and governance teams can verify the assessment is safe before anything is shared.",
+      "READi also de-identifies. When a partnership goes ahead, the same tool removes or replaces identifiers in records, clinical notes, HL7, FHIR, DICOM images and PDFs inside your network. An approver at your hospital signs off each release, and only de-identified data leaves. READi is designed to support DPDP and HIPAA compliance; it is not a legal certification.",
     ],
     capabilities: [
       "Runs read-only on your own systems; network use is blocked in the tool itself",
@@ -55,7 +56,7 @@ export const products: ProductContent[] = [
     sections: [
       {
         heading: "What a data readiness assessment checks",
-        body: "A research-ready dataset is more than a large one. HARM's data readiness checklist covers the questions a data partnership actually turns on:",
+        body: "A research-ready dataset is more than a large one. READi's data readiness checklist covers the questions a data partnership actually turns on:",
         bullets: [
           "Volume: how many patients, visits and clinical records exist",
           "Longitudinal depth: how many patients have two or more visits, and the median follow-up span",
@@ -71,13 +72,13 @@ export const products: ProductContent[] = [
       },
       {
         heading: "A governance-first assessment",
-        body: "HARM is also a data governance readiness assessment. Because it counts identifier columns and never outputs their values, it gives governance and ethics committees an evidence base for de-identification planning without exposing patient information during the assessment itself.",
+        body: "READi is also a data governance readiness assessment. Because it counts identifier columns and never outputs their values, it gives governance and ethics committees an evidence base for de-identification planning without exposing patient information during the assessment itself.",
       },
     ],
     faqs: [
       { q: "What is a healthcare data readiness assessment?", a: "It is a structured review of whether a healthcare dataset can support a specific kind of research — measuring volume, longitudinal follow-up, coding quality, identifiers and structure — before a partnership or project is committed to." },
-      { q: "Does HARM send our data to BCONZ?", a: "No. HARM runs on your own systems, blocks network use, and writes only aggregate counts to a report that you review before choosing whether to share it." },
-      { q: "What file formats does HARM read?", a: "Delimited exports such as CSV and TSV, and Excel workbooks where the environment supports them." },
+      { q: "Does READi send our data to BCONZ?", a: "No. READi runs on your own systems, blocks network use, and writes only aggregate counts to a report that you review before choosing whether to share it." },
+      { q: "What file formats does READi read?", a: "Delimited exports such as CSV and TSV, and Excel workbooks where the environment supports them." },
       { q: "Is the cohort count a guarantee of eligible patients?", a: "No. Cohort counts are a floor based on diagnosis text and code matching only, with no clinical adjudication or eligibility criteria applied. The report says so explicitly." },
     ],
     cta: { label: "Request a data readiness assessment", href: "/contact" },
@@ -119,16 +120,16 @@ export const products: ProductContent[] = [
       },
       {
         heading: "Patient cohort identification through the right partners",
-        body: "Identifying a patient cohort starts with identifying the organisations that hold it. PIA shortlists the providers; HARM can then assess what each partner's data can actually support.",
+        body: "Identifying a patient cohort starts with identifying the organisations that hold it. PIA shortlists the providers; READi can then assess what each partner's data can actually support.",
       },
     ],
     faqs: [
       { q: "What is clinical trial site selection?", a: "It is the process of choosing the hospitals and research sites that will run a study, based on criteria such as experience in the indication, patient access and operational capacity." },
-      { q: "Does PIA estimate how many eligible patients a site has?", a: "No. Public evidence rarely supports a reliable count, so PIA reports it as unknown. Patient numbers come from the partner's own data, for example through a HARM readiness assessment." },
+      { q: "Does PIA estimate how many eligible patients a site has?", a: "No. Public evidence rarely supports a reliable count, so PIA reports it as unknown. Patient numbers come from the partner's own data, for example through a READi readiness assessment." },
       { q: "Which markets does PIA cover?", a: "PIA builds its provider universe from international public trial and publication evidence, with country filters for the markets a study targets." },
     ],
     cta: { label: "Discuss a site or partner search", href: "/contact" },
-    related: ["harm", "dia"],
+    related: ["readi", "dia"],
   },
   {
     slug: "dia",
@@ -179,7 +180,7 @@ export const products: ProductContent[] = [
       { q: "How are contacts handled?", a: "Only details published so people could be contacted — such as a paper's corresponding author or a trial's listed study contact — are recorded, together with the source and the lawful basis for using them." },
     ],
     cta: { label: "See demand for your data", href: "/contact" },
-    related: ["harm", "pia"],
+    related: ["readi", "pia"],
   },
 ];
 

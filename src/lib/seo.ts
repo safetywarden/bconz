@@ -16,9 +16,10 @@ export type PublicRoute =
   | "/responsible-ai-principles"
   | "/solutions"
   | "/platform"
-  | "/platform/harm"
+  | "/platform/readi"
   | "/platform/pia"
   | "/platform/dia"
+  | "/readi"
   | `/data/${AreaSlug}`
   | "/insights"
   | `/insights/${PostSlug}`;
@@ -181,7 +182,7 @@ export const pageSeo: Record<PublicRoute, PageSeo> = {
     path: "/platform",
     title: "Real-World Data Platform for Research and AI",
     description:
-      "Real-world data partnerships built on evidence: assess data readiness (HARM), select sites and partners (PIA) and match datasets to research demand (DIA).",
+      "Real-world data partnerships built on evidence: assess data readiness (READi), select sites and partners (PIA) and match datasets to research demand (DIA).",
     keywords: [
       "real world data platform",
       "real world data companies",
@@ -190,8 +191,20 @@ export const pageSeo: Record<PublicRoute, PageSeo> = {
       "healthcare data partnerships",
     ],
   },
-  "/platform/harm": {
-    path: "/platform/harm",
+  "/readi": {
+    path: "/readi",
+    title: "READi: Data Readiness and De-identification",
+    description:
+      "READi by BCONZ assesses and de-identifies hospital data inside your own network. Only de-identified data leaves, under your approval.",
+    keywords: [
+      "healthcare data de-identification",
+      "hospital data readiness",
+      "de-identification software for hospitals",
+      "DPDP health data",
+    ],
+  },
+  "/platform/readi": {
+    path: "/platform/readi",
     title: "Healthcare Data Readiness Assessment for AI",
     description:
       "Data readiness assessment for hospitals and labs: check patients, follow-up, coding and identifiers for research and AI, read-only, without data leaving.",
