@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
     return [
       // HARM was renamed READi; keep old links and search results working.
       { source: "/platform/harm", destination: "/platform/readi", permanent: true },
+      // readi.bconz.com shows only the READi hub; every other page lives on www.
+      {
+        source: "/:path((?!readi$|api|_next)[^.]+)",
+        has: [{ type: "host", value: "readi.bconz.com" }],
+        destination: "https://www.bconz.com/:path",
+        permanent: false,
+      },
       {
         source: "/:path((?!pia|api|_next)[^.]+)",
         has: [{ type: "host", value: "pia.bconz.com" }],

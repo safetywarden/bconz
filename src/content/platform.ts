@@ -43,6 +43,7 @@ export const products: ProductContent[] = [
     intro: [
       "Before a hospital or laboratory enters a research data partnership, it needs to know what its data can actually support. READi is BCONZ's data readiness assessment: it reads your data exports inside your own environment and produces a readiness report on patients, longitudinal follow-up, coding and identifiers.",
       "It is read-only by design. READi blocks network use in the tool itself, never copies or moves patient data, and never writes patient values into its report — so your IT and governance teams can verify the assessment is safe before anything is shared.",
+      "READi also de-identifies. When a partnership goes ahead, the same tool removes or replaces identifiers in records, clinical notes, HL7, FHIR, DICOM images and PDFs inside your network. An approver at your hospital signs off each release, and only de-identified data leaves. READi is designed to support DPDP and HIPAA compliance; it is not a legal certification.",
     ],
     capabilities: [
       "Runs read-only on your own systems; network use is blocked in the tool itself",

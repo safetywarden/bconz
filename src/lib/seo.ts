@@ -19,6 +19,7 @@ export type PublicRoute =
   | "/platform/readi"
   | "/platform/pia"
   | "/platform/dia"
+  | "/readi"
   | `/data/${AreaSlug}`
   | "/insights"
   | `/insights/${PostSlug}`;
@@ -188,6 +189,18 @@ export const pageSeo: Record<PublicRoute, PageSeo> = {
       "real world data sources",
       "healthcare data for AI",
       "healthcare data partnerships",
+    ],
+  },
+  "/readi": {
+    path: "/readi",
+    title: "READi: Data Readiness and De-identification",
+    description:
+      "READi by BCONZ assesses and de-identifies hospital data inside your own network. Only de-identified data leaves, under your approval.",
+    keywords: [
+      "healthcare data de-identification",
+      "hospital data readiness",
+      "de-identification software for hospitals",
+      "DPDP health data",
     ],
   },
   "/platform/readi": {

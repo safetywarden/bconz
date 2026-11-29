@@ -20,6 +20,7 @@ const sitemapConfig: Record<
   "/platform/readi": { changeFrequency: "monthly", priority: 0.8 },
   "/platform/pia": { changeFrequency: "monthly", priority: 0.8 },
   "/platform/dia": { changeFrequency: "monthly", priority: 0.8 },
+  "/readi": { changeFrequency: "monthly", priority: 0.8 },
   "/insights": { changeFrequency: "monthly", priority: 0.7 },
   "/about": { changeFrequency: "monthly", priority: 0.7 },
   "/contact": { changeFrequency: "monthly", priority: 0.7 },

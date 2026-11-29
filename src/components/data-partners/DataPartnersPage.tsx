@@ -32,7 +32,7 @@ const programme = [
 const curation = [
   {
     title: "Data readiness assessment",
-    description: "READi runs read-only inside your systems and shows what your data can support before anything is shared.",
+    description: "READi runs inside your systems. It first shows what your data can support, then de-identifies it under your own approval before anything is shared.",
     href: "/platform/readi",
     available: true,
   },
