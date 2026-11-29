@@ -28,7 +28,7 @@ const programme = [
   },
 ];
 
-// Data curation services for hospitals and laboratories; only READi is live so far.
+// Data curation services for hospitals and laboratories; READi covers the live ones so far.
 const curation = [
   {
     title: "Data readiness assessment",
@@ -37,9 +37,10 @@ const curation = [
     available: true,
   },
   {
-    title: "De-identification and structuring",
-    description: "Identifiers removed from records, reports and images, and free text structured, to the standard your governance requires.",
-    available: false,
+    title: "De-identification",
+    description: "READi removes or replaces identifiers in records, clinical notes, HL7, FHIR, DICOM images and PDFs inside your network, and your approver signs off each release.",
+    href: "/platform/readi",
+    available: true,
   },
   {
     title: "Harmonisation to a common data model",
