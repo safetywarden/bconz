@@ -15,7 +15,8 @@ export type PostSlug =
   | "what-research-papers-say-about-missing-data"
   | "licensing-medical-imaging-data-checklist"
   | "external-validation-medical-ai"
-  | "hospital-data-licensing-guide";
+  | "hospital-data-licensing-guide"
+  | "india-biotech-lessons-us-china-race";
 
 export type Block =
   | { h2: string }
@@ -323,6 +324,92 @@ export const posts: Post[] = [
     references: [
       {"text": "Digital Personal Data Protection Act, 2023 (India)"},
       {"text": "US Department of Health and Human Services: Guidance regarding methods for de-identification of protected health information under HIPAA", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html"},
+    ],
+  },
+  {
+    slug: "india-biotech-lessons-us-china-race",
+    title: "Between two giants: 7 lessons for India from the US–China biotech race",
+    seoTitle: "US–China Biotech Race: 7 Lessons for India",
+    description:
+      "China now wins 56% of biotech licensing value and the US 91% of M&A. Seven lessons for India's bio policymakers, and a first move for each stakeholder.",
+    keywords: ["India biotech policy", "US China biotech race", "BioE3 policy", "Biopharma SHAKTI", "India clinical trial approval time", "BIOSECURE Act India CDMO"],
+    category: "Thought leadership",
+    published: "2026-12-01",
+    readingTime: "8 min read",
+    body: [
+      {"p": "**In 2021, deals with Chinese companies made up 10% of global biotech licensing value. In 2026, it's 56%.**"},
+      {"p": "Big Pharma now goes to China to buy new medicines. The US is responding with a national plan to protect its own industry. And India, the pharmacy of the world, risks watching the most valuable part of biotech move past it."},
+      {"p": "India's window is open, but it is narrowing. The country that offers speed, trust and predictability in the next three to five years will capture the value that moves."},
+      {"p": "This analysis builds on the BioSpace Biopharm Executive special edition \"China and US battle for biotech dominance\" (26 November 2026) by **Annalee Armstrong**, Senior Editor at BioSpace. Figures from that edition are hers and BioSpace's; the India analysis is ours."},
+      {"h2": "What the US–China race tells us"},
+      {"p": "China now wins most of the world's drug-licensing value. The US still dominates M&A and capital. And both governments are tightening policy in ways that make planning harder for everyone."},
+      {"ul": [
+        "**China is creating assets.** Chinese firms secured $59 billion in licensing deals in 2026, against $35 billion for US firms (Truist Securities data, via BioSpace).",
+        "**The US is buying them.** US companies took 91% of biotech M&A value through Q3 2026. Chinese firms took 1%.",
+        "**China has a target.** Its latest five-year plan aims for 30% of global blockbuster drugs by 2030.",
+        "**The US has a plan.** The industry body BIO wants a White House Office of Biotechnology, faster first-in-human trials, leaner ethics reviews and stronger US manufacturing.",
+        "**Everyone hates the uncertainty.** New proposed restrictions on both sides have left biotech leaders saying they can't plan ahead.",
+      ]},
+      {"p": "**China has proved it can create assets the world wants to buy, and the US has proved it can finance and absorb them. India today does neither at scale.**"},
+      {"h2": "Where India stands today"},
+      {"p": "India has already put most of the right building blocks in place. The gap is execution speed, scale and coordination, not intent."},
+      {"ul": [
+        "**BioE3 policy** (approved August 2024): biomanufacturing hubs, biofoundries and Bio-AI hubs across six priority sectors. Assam and Sikkim were first to set up State BioE3 Cells.",
+        "**RDI Scheme:** ₹1 lakh crore of long-term, low-cost capital for private R&D. ₹2,000 crore sanctioned so far, with BIRAC shortlisting 8 biotech projects worth ₹390 crore.",
+        "**Biopharma SHAKTI** (Budget 2026–27): ₹10,000 crore over five years for biologics, biosimilars, 3 new biopharma NIPERs and 1,000+ clinical trial sites.",
+        "**NDCT Rules amendments** (January 2026): test licences replaced by prior intimation; some approvals cut from 90 to 45 days.",
+        "**CDSCO capacity:** 1,500 new posts sanctioned; trial approvals now within about 150 days.",
+      ]},
+      {"p": "The base is real. India's bioeconomy is estimated at about $195 billion, biotech startups have grown from roughly 50 in 2014 to more than 11,000, and Jefferies puts the China+1 opportunity for Indian contract manufacturers at about $700 million a year."},
+      {"p": "The weak spots are just as clear: limited scale-up capability, workforce gaps in bioinformatics, fermentation and biotech IP, and trial approvals that are faster than before but still slow next to the competition."},
+      {"h2": "1. One country, one biotech voice"},
+      {"p": "Even the American industry, with all its depth, is now asking for a single White House office to own biotech policy. India's levers are spread across DBT, BIRAC, DST and ANRF, the Department of Pharmaceuticals, the Health Ministry, CDSCO, ICMR and the states."},
+      {"p": "A standing National Biotechnology Council under the PMO or the ANRF Governing Board would give the system one set of targets and one place to clear bottlenecks. An annual public report card would keep it honest."},
+      {"h2": "2. Speed is the real moat"},
+      {"p": "China's rise rests on running trials faster and cheaper than anyone else. India's 2026 rule changes and 150-day approvals are a genuine step forward, but they should be a floor, not a finish line."},
+      {"p": "The next moves are practical: publish first-in-human approval times every quarter, allow one lead ethics review for multi-centre trials, and give public hospitals standard contracts so trial sites open in weeks."},
+      {"h2": "3. From making molecules to owning them"},
+      {"p": "China's licensing boom carries a simple message: the money flows to whoever owns the novel asset. Being the world's pharmacy for generics doesn't capture that value."},
+      {"p": "India's new funding streams should lean toward translational and early-clinical work on novel biologics, antibody-drug conjugates, cell and gene therapies and peptides. A government-backed business-development desk could help Indian innovators negotiate out-licensing deals on equal terms with global pharma."},
+      {"h2": "4. Capital that stays for the long haul"},
+      {"p": "Chinese biotechs lean on licensing partly because IPOs and exits are hard to reach. Indian biotechs know that squeeze well."},
+      {"p": "A SEBI listing route for pre-revenue biotechs with strong clinical data, similar in spirit to Hong Kong's Chapter 18A, would open a domestic exit. Letting pension and insurance money into life-science venture funds would deepen the pool."},
+      {"h2": "5. A manufacturing window with a deadline"},
+      {"p": "The US push to cut reliance on Chinese manufacturers creates demand for trusted alternatives now, not in five years."},
+      {"p": "BioE3 biomanufacturing hubs should prioritise biologics and complex modalities, backed by shared scale-up facilities. Trust matters just as much: zero tolerance on data-integrity lapses and consistent US FDA and EMA compliance."},
+      {"h2": "6. Predictability as a selling point"},
+      {"p": "The loudest complaint from biotech leaders isn't about money. It's about not knowing next year's rules."},
+      {"p": "India can turn that into an advantage with multi-year scheme commitments, consultation before rule changes, no retrospective rules, and guidance published well before enforcement."},
+      {"h2": "7. Targets the world can measure"},
+      {"p": "China's goal of 30% of global blockbusters by 2030 focuses its whole system on one outcome. India's $300 billion bioeconomy target measures size, not innovation."},
+      {"p": "A few outcome targets would sharpen it: India-discovered molecules entering Phase 2 by 2030, the value of out-licensing deals signed, and first-in-human trials run on Indian soil. Published every year, they would show whether the strategy is working."},
+      {"h2": "Who should do what"},
+      {"ul": [
+        "**PMO, NITI Aayog and ANRF:** create a single biotech council with published annual targets (6–12 months).",
+        "**Health Ministry and CDSCO:** publish quarterly trial-approval timelines and pilot one ethics review for multi-centre trials (6–12 months).",
+        "**DBT and BIRAC:** tilt RDI and BIRAC funding toward novel assets and launch an out-licensing support desk (12 months).",
+        "**Department of Pharmaceuticals:** use Biopharma SHAKTI to fund shared biologics scale-up facilities (12–24 months).",
+        "**SEBI and the Finance Ministry:** consult on a listing route for pre-revenue biotechs (12 months).",
+        "**State governments:** notify State BioE3 Cells and offer ready land for biomanufacturing parks (6–12 months).",
+        "**Industry:** invest in biologics capacity and data-integrity systems ahead of BIOSECURE-driven demand (now).",
+        "**Academia and hospitals:** standardise trial contracts and build accredited trial units (12 months).",
+        "**Investors and startups:** plan for global out-licensing from day one (now).",
+      ]},
+      {"h2": "The bottom line"},
+      {"p": "**India doesn't need to pick a side. It needs to be faster, more trusted and more predictable than both.**"},
+      {"p": "The policies are largely written. The next two years will decide whether they turn into Indian-owned molecules, world-class trial speed and trusted manufacturing scale, or whether the window passes to someone else."},
+      {"p": "The US–China figures, the BIO Advance plan and China's 2030 goal in this article come from Annalee Armstrong, Senior Editor at BioSpace, whose reporting cites Truist Securities for the deal data. We thank her for the reporting that prompted this analysis. [Talk to us](/contact) about research-ready data from India."},
+    ],
+    references: [
+      {"text": "Annalee Armstrong. China and US battle for biotech dominance. Biopharm Executive special edition, BioSpace, 26 November 2026.", "url": "https://www.biospace.com"},
+      {"text": "BioE3: Bold leap of Bharat into the future of biotechnology. Organiser, April 2026.", "url": "https://organiser.org/2026/04/05/347076/bharat/bioe3-bold-leap-of-bharat-into-the-future-of-biotechnology/"},
+      {"text": "BioE3 Policy: Biotechnology for Economy, Environment and Employment. IMPRI.", "url": "https://www.impriindia.com/?p=73182"},
+      {"text": "Govt sanctions Rs. 2,000 crore under Rs. 1 lakh crore RDI scheme. Indian Pharma Post, July 2026.", "url": "https://www.indianpharmapost.com/policy/govt-sanctions-rs-2000-crore-under-rs-1-lakh-crore-rdi-scheme-to-boost-deep-tech-innovation-21154"},
+      {"text": "Dr Jitendra Singh announces ₹2,000 Cr BIRAC–RDI Fund call for biotech. Devdiscourse, February 2026.", "url": "https://www.devdiscourse.com/article/law-order/3804129-dr-jitendra-singh-announces-2000-cr-biracrdi-fund-call-for-biotech"},
+      {"text": "Budget 2026: Biopharma Shakti plan aims to make India a biologics hub. Business Standard, February 2026.", "url": "https://www.business-standard.com/budget/news/budget-2026-biopharma-shakti-rs-10000-crore-biologics-plan-explained-126020100255_1.html"},
+      {"text": "Amendments to the clinical trial rules: a welcome shift in the current regulatory landscape. Chambers and Partners, 2026.", "url": "https://chambers.com/articles/amendments-to-the-clinical-trial-rules-a-welcome-shift-in-the-current-regulatory-landscape"},
+      {"text": "CDSCO reforms cut trial approval timelines by over 50%: DCGI. Indian Pharma Post, April 2026.", "url": "https://www.indianpharmapost.com/drug-approval/lite/cdsco-reforms-cut-trial-approval-timelines-by-over-50-dcgi-dr-rajeev-raghuvanshi-19713"},
+      {"text": "India's CRDMO sector could gain USD 700 million annually from China+1 shift: Jefferies. Tribune India, June 2026.", "url": "https://www.tribuneindia.com/news/business/indias-crdmo-sector-could-gain-usd-700-million-annually-from-china1-shift-jefferies/"},
     ],
   },
 ];
