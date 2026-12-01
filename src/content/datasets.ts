@@ -144,7 +144,52 @@ export const areas: DatasetArea[] = [
       { title: "Model development and validation", text: "Risk and progression models validated on real-world populations beyond trial cohorts." },
     ],
     dataTypes: ["Longitudinal EHR (diagnoses, encounters, medications)", "Procedures and specialist visits", "Brain MRI, where available", "Laboratory results"],
-    faqs: SHARED_FAQS("neurology"),
+    faqs: [
+      { q: "Do the datasets include cognitive or disability scores?", a: "Scores such as cognitive test results or MS disability scales are often recorded in clinical notes rather than as structured fields. Which scores are available, and in what form, is confirmed during feasibility." },
+      { q: "Are newer treatments, such as anti-amyloid antibodies, captured?", a: "Prescriptions and infusions recorded in the EHR can be included, including anti-amyloid antibodies approved since 2023, CGRP-targeted migraine treatments and newer myasthenia gravis therapies. How many treated patients are available is confirmed during feasibility." },
+      { q: "Can the data support an external comparator for a rare disease such as myasthenia gravis?", a: "Real-world data is often used to build external comparator arms where randomised controls are hard to recruit. Whether a cohort meets your study's criteria, and how outcomes are captured, is confirmed during feasibility." },
+      ...SHARED_FAQS("neurology"),
+    ],
+    guide: [
+      {
+        h2: "What a neurology real-world dataset can contain",
+        paragraphs: [
+          "Neurological diseases are followed across many specialist visits, often for a decade or more. A neurology dataset can bring together, where they are recorded:",
+        ],
+        list: [
+          "**Diagnoses** for Alzheimer's disease and related dementias, multiple sclerosis, migraine and myasthenia gravis, with dates of first record.",
+          "**Specialist encounters**: neurology visits, emergency attendances and hospital stays.",
+          "**Treatments**: disease-modifying therapies for MS, preventive and acute migraine treatments, immunotherapies for myasthenia gravis and, since 2023, anti-amyloid antibodies for early Alzheimer's disease.",
+          "**Clinical measures** such as cognitive test results, MS disability scores and headache frequency, often in clinical notes.",
+          "**Imaging**, such as brain MRI and its reports, and laboratory results, where available.",
+        ],
+      },
+      {
+        h2: "Measuring progression in real-world data",
+        paragraphs: [
+          "Trials measure progression with standard scales at fixed visits. Routine care does not: a neurologist may record a cognitive score, a disability score or monthly headache days in a note, at irregular intervals, or not at all. Real-world studies therefore often combine structured data, such as relapses treated in hospital, treatment switches and new diagnoses of dementia, with measures extracted from clinical text.",
+          "Feasibility checks which measures your study depends on are recorded, how often, and whether they are structured or in notes, before any agreement.",
+        ],
+      },
+      {
+        h2: "A changing treatment landscape",
+        paragraphs: [
+          "Several areas of neurology have new treatment classes. CGRP-targeted treatments for migraine prevention were first approved in 2018. Newer therapies for generalised myasthenia gravis, including complement inhibitors and FcRn blockers, have been approved since 2017. The FDA granted traditional approval to two anti-amyloid antibodies for early Alzheimer's disease, in July 2023 and July 2024.",
+          "Each raises real-world questions that trials can't fully answer: who receives the treatment in routine care, how long they stay on it, what happens when they switch, and how outcomes compare in patients who would not have met trial criteria.",
+        ],
+      },
+      {
+        h2: "Example research questions",
+        list: [
+          "How do relapse rates and treatment switching differ across MS disease-modifying therapies in routine care?",
+          "Which patients with early Alzheimer's disease are being considered for anti-amyloid treatment, and what monitoring do they receive?",
+          "How has preventive migraine treatment changed since CGRP-targeted therapies became available?",
+          "What is the natural history of myasthenia gravis outside specialist trial centres, and can it support an external comparator?",
+          "Does a dementia risk model hold up on a population outside its development cohort?",
+        ],
+      },
+    ],
+    related: ["what-research-papers-say-about-missing-data", "external-validation-medical-ai", "omop-cdm-explained"],
   },
   {
     slug: "nephrology",
@@ -162,7 +207,51 @@ export const areas: DatasetArea[] = [
       { title: "Comorbidity and care pathways", text: "Diabetes, hypertension and heart failure alongside CKD." },
     ],
     dataTypes: ["Longitudinal laboratory results (eGFR, creatinine, albuminuria)", "Diagnoses and comorbidities", "Medications and treatment history", "Encounters and procedures"],
-    faqs: SHARED_FAQS("chronic kidney disease"),
+    faqs: [
+      { q: "How is CKD stage determined in the data?", a: "Stage can be derived from repeated eGFR and urine albumin-to-creatinine results, following the KDIGO GFR and albuminuria categories, rather than relying on diagnosis codes alone. Which results are available, and how often, is confirmed during feasibility." },
+      { q: "Which eGFR equation is used?", a: "Laboratories report eGFR using the equation in place at the time, and many US laboratories moved to the 2021 race-free CKD-EPI equation. Where creatinine, age and sex are available, eGFR can be recalculated with one equation across the whole study period." },
+      { q: "Are kidney failure and dialysis captured?", a: "Dialysis, transplant and kidney failure diagnoses recorded in the EHR can be included. How completely they are captured, especially when care moves to a dialysis provider, is confirmed during feasibility." },
+      ...SHARED_FAQS("chronic kidney disease"),
+    ],
+    guide: [
+      {
+        h2: "What a CKD real-world dataset can contain",
+        paragraphs: [
+          "CKD is defined and staged by laboratory results, so the core of a CKD dataset is repeated measurements over time. A nephrology dataset can bring together, where they are recorded:",
+        ],
+        list: [
+          "**Kidney function over time**: serum creatinine, eGFR and urine albumin-to-creatinine ratio (uACR).",
+          "**Diagnoses** for CKD, diabetes, hypertension, heart failure and other conditions that drive or accompany kidney disease.",
+          "**Medications**, including ACE inhibitors and ARBs, SGLT2 inhibitors, finerenone and GLP-1 receptor agonists.",
+          "**Other laboratory results**: potassium, haemoglobin, HbA1c and lipids.",
+          "**Kidney outcomes**: sustained eGFR decline, dialysis, transplant and kidney failure, alongside cardiovascular events and death.",
+        ],
+      },
+      {
+        h2: "Why labs matter more than codes in CKD",
+        paragraphs: [
+          "Many patients whose laboratory results meet the definition of CKD have no CKD diagnosis code. Cohorts defined by codes alone miss them and over-represent patients already under a nephrologist. CKD cohorts are therefore usually defined from results: two eGFR values below 60 at least 90 days apart, or persistently raised albuminuria, staged using the KDIGO GFR (G1 to G5) and albuminuria (A1 to A3) categories.",
+          "Two details matter. First, uACR is tested far less often than creatinine, so albuminuria is missing for many patients. Second, eGFR equations have changed: in 2021, the US National Kidney Foundation and American Society of Nephrology recommended a CKD-EPI equation without a race variable. Where creatinine, age and sex are available, eGFR can be recalculated consistently across the whole study period.",
+        ],
+      },
+      {
+        h2: "The cardio-renal-metabolic treatment era",
+        paragraphs: [
+          "CKD treatment has changed quickly. SGLT2 inhibitors and finerenone now have kidney indications, and in January 2025 the FDA approved semaglutide to reduce the risk of worsening kidney disease, kidney failure and cardiovascular death in adults with type 2 diabetes and CKD. Real-world data shows how quickly these treatments are reaching eligible patients, how they are combined, and whether outcomes in routine care match the trials.",
+        ],
+      },
+      {
+        h2: "Example research questions",
+        list: [
+          "How fast does eGFR decline across KDIGO stages, and who reaches kidney failure?",
+          "What share of eligible patients receive SGLT2 inhibitors, finerenone or GLP-1 receptor agonists, and how are they combined?",
+          "How often is albuminuria tested in people with diabetes or hypertension, and what is missed when it isn't?",
+          "How do heart failure and cardiovascular events track with CKD progression?",
+          "Does a kidney failure risk equation hold up in a population outside its development cohort?",
+        ],
+      },
+    ],
+    related: ["what-research-papers-say-about-missing-data", "external-validation-medical-ai", "omop-cdm-explained"],
   },
   {
     slug: "respiratory",
@@ -180,7 +269,52 @@ export const areas: DatasetArea[] = [
       { title: "Asthma–COPD overlap and phenotypes", text: "Identifying and following severe, uncontrolled or overlapping disease." },
     ],
     dataTypes: ["Longitudinal EHR (diagnoses, encounters)", "Prescriptions and inhaler therapy", "Exacerbations and hospital visits", "Laboratory and lung function results, where available"],
-    faqs: SHARED_FAQS("COPD and asthma"),
+    faqs: [
+      { q: "How are exacerbations identified in EHR data?", a: "Exacerbations are usually identified from events that leave a trace in the record: oral corticosteroid or antibiotic courses, emergency visits and hospital admissions for COPD or asthma. The definition is agreed for each study during feasibility." },
+      { q: "Do the datasets include spirometry results?", a: "Lung function results are included where they are recorded, often as structured results or in reports. Spirometry is not done for every patient in routine care, so its coverage is confirmed during feasibility." },
+      { q: "Are blood eosinophil counts available?", a: "Blood eosinophil counts come from routine full blood counts, so they are often available for many patients. How many have a count, and how close it is to the time point your study needs, is confirmed during feasibility." },
+      ...SHARED_FAQS("COPD and asthma"),
+    ],
+    guide: [
+      {
+        h2: "What a COPD and asthma real-world dataset can contain",
+        paragraphs: [
+          "COPD and asthma are managed mostly outside hospital, with flare-ups that bring patients in. A respiratory dataset can bring together, where they are recorded:",
+        ],
+        list: [
+          "**Diagnoses** for COPD and asthma, and comorbidities such as heart disease, diabetes, anxiety and depression.",
+          "**Inhaled therapy** over time: relievers, inhaled corticosteroids and long-acting bronchodilators, alone or in combination.",
+          "**Biologic treatments** for severe asthma and, since 2024, for COPD with raised blood eosinophils.",
+          "**Exacerbation signals**: oral corticosteroid and antibiotic courses, emergency visits and hospital admissions.",
+          "**Lung function** results and **blood eosinophil counts**, where recorded.",
+          "**Smoking status**, where recorded.",
+        ],
+      },
+      {
+        h2: "Defining exacerbations and severity in real-world data",
+        paragraphs: [
+          "Exacerbations are the main outcome in most COPD and asthma studies, but there is no single exacerbation code. Real-world studies identify them from events: a short course of oral corticosteroids, an antibiotic prescribed for a chest infection, an emergency visit or a hospital admission for the disease. Moderate and severe exacerbations are usually separated by whether the patient was admitted.",
+          "Severity is harder. Spirometry is the standard for confirming COPD and grading airflow limitation, but in routine care many patients are diagnosed and treated without a recorded test. Studies often combine lung function, where available, with treatment step and exacerbation history. Feasibility confirms how much of each your study can rely on.",
+        ],
+      },
+      {
+        h2: "Biologics and the eosinophil question",
+        paragraphs: [
+          "Biologic treatments have changed severe asthma care, and in September 2024 the FDA approved the first biologic for COPD, as an add-on treatment for patients whose disease is not controlled and who have raised blood eosinophils. Blood eosinophil counts come from routine blood tests, so real-world data can show how many patients might qualify, how many are treated, and what happens to their exacerbations afterwards.",
+        ],
+      },
+      {
+        h2: "Example research questions",
+        list: [
+          "How do exacerbation rates compare across inhaled treatment combinations in routine COPD care?",
+          "How many patients with COPD have raised eosinophils and frequent exacerbations, and how many receive a biologic?",
+          "How many patients seen in routine care would meet the entry criteria of a recent COPD or asthma trial?",
+          "What happens to oral corticosteroid use after a biologic is started in severe asthma?",
+          "Does an exacerbation risk model hold up in a population outside its development cohort?",
+        ],
+      },
+    ],
+    related: ["what-research-papers-say-about-missing-data", "external-validation-medical-ai", "omop-cdm-explained"],
   },
   {
     slug: "metabolic",
@@ -263,7 +397,51 @@ export const areas: DatasetArea[] = [
       { title: "Patient stratification", text: "Identifying subgroups for trial design and targeted development." },
     ],
     dataTypes: ["Longitudinal EHR (diagnoses, encounters)", "Medications and therapy switching", "Laboratory results and inflammatory markers", "Procedures, endoscopy and surgery"],
-    faqs: SHARED_FAQS("inflammatory bowel disease"),
+    faqs: [
+      { q: "Can Crohn's disease and ulcerative colitis be studied separately?", a: "Yes. Diagnosis codes distinguish Crohn's disease from ulcerative colitis, and cohorts can be defined for either or both. Patients whose records carry both diagnoses, or a change of diagnosis over time, are handled with rules agreed during feasibility." },
+      { q: "Do the datasets include faecal calprotectin and endoscopy findings?", a: "Laboratory results such as faecal calprotectin and CRP are included where recorded. Endoscopy findings are usually in procedure reports rather than structured fields. Their availability is confirmed during feasibility." },
+      { q: "Are biosimilars distinguished from originator biologics?", a: "Where the prescription record names the product, originator and biosimilar versions can be told apart. How consistently products are recorded is confirmed during feasibility." },
+      ...SHARED_FAQS("inflammatory bowel disease"),
+    ],
+    guide: [
+      {
+        h2: "What an IBD real-world dataset can contain",
+        paragraphs: [
+          "Inflammatory bowel disease is lifelong, with flares, treatment changes and, for some patients, surgery. An IBD dataset can bring together, where they are recorded:",
+        ],
+        list: [
+          "**Diagnoses** for Crohn's disease and ulcerative colitis, with dates of first record and later complications.",
+          "**Treatments over time**: aminosalicylates, corticosteroids, immunomodulators, biologics and oral small-molecule therapies, with start and stop dates.",
+          "**Inflammatory markers**: faecal calprotectin, CRP and other laboratory results.",
+          "**Procedures**: colonoscopy and other endoscopy, with reports where available, and bowel surgery.",
+          "**Healthcare use**: emergency visits and hospital admissions for flares or complications.",
+        ],
+      },
+      {
+        h2: "Following treatment lines in real-world data",
+        paragraphs: [
+          "The number of advanced IBD therapies has grown to several classes, from anti-TNF antibodies to drugs targeting integrins, interleukins and JAK enzymes, alongside biosimilars of older biologics. Patients often move between them. Trials usually test one drug against placebo or one comparator, so real-world data is where questions about sequencing are answered: what comes second or third, how long each treatment lasts, and why it stops.",
+          "Answering them needs prescription records with dates, dose and product, and a way to tell a planned switch from a gap in the record. Infusions given in hospital and drugs dispensed by specialty pharmacies are not always in the same part of the record. Feasibility checks that both are captured.",
+        ],
+      },
+      {
+        h2: "Measuring disease activity",
+        paragraphs: [
+          "Trials use composite activity scores, but these are rarely recorded as structured data in routine care. Real-world studies rely on signals that are recorded: faecal calprotectin and CRP results, corticosteroid courses, endoscopy reports, hospital admissions and surgery. Combined, they can describe remission, flares and progression, and feasibility confirms which are available for your study.",
+        ],
+      },
+      {
+        h2: "Example research questions",
+        list: [
+          "Which advanced therapy is used first, second and third in Crohn's disease and ulcerative colitis, and how long does each last?",
+          "How often do patients need corticosteroids after starting an advanced therapy?",
+          "What happens to persistence and outcomes when patients switch from an originator biologic to a biosimilar?",
+          "How many patients need bowel surgery, and how soon after diagnosis?",
+          "How many patients in routine care would meet the entry criteria for a new IBD trial?",
+        ],
+      },
+    ],
+    related: ["what-research-papers-say-about-missing-data", "external-validation-medical-ai", "omop-cdm-explained"],
   },
   {
     slug: "imaging",
@@ -290,8 +468,48 @@ export const areas: DatasetArea[] = [
       { q: "Where does the imaging data come from?", a: "From BCONZ partner networks in the United States and India, including populations that are under-represented in public imaging datasets. Which sources fit a project is confirmed during feasibility." },
       { q: "Do the studies come with reports?", a: "Studies are paired with their clinical report where available, as text linked to the study. Report coverage for a project is confirmed during feasibility." },
       { q: "Can we see a sample before committing?", a: "Yes. Submit a research data request with Imaging selected and you'll see watermarked preview images straight away. If the data fits your project, a small de-identified evaluation sample can then be arranged under NDA with the data partner." },
+      { q: "Can studies be selected by finding or body area?", a: "Yes. Cohorts can be defined from report text and study metadata, such as a finding, body area or modality. How many studies match a definition is confirmed during feasibility." },
+      { q: "Are images de-identified in the pixels as well as the header?", a: "Yes. De-identification covers DICOM header fields and identifiers burned into the image, such as names or dates printed on ultrasound and echo screens, before release." },
       { q: "Is this a free dataset download?", a: "No. Access is licensed for a defined research or development purpose under a data use agreement, after feasibility and governance review." },
     ],
+    guide: [
+      {
+        h2: "What an imaging dataset with reports can contain",
+        paragraphs: [
+          "A useful imaging dataset is more than a folder of images. For each study, it can bring together, where available:",
+        ],
+        list: [
+          "**DICOM images** at their original resolution, de-identified in the header and the pixels.",
+          "**The clinical report** written for the study, as text linked to the images.",
+          "**Study metadata**: modality, body area, acquisition date (shifted where needed), and scanner make and model.",
+          "**Patient-level context**: age band and sex and, where records are linked, diagnoses and later studies.",
+        ],
+      },
+      {
+        h2: "Why reports matter for imaging AI",
+        paragraphs: [
+          "Most public imaging datasets come with short labels, not the full report. The report is what turns an archive into training data: it describes findings, location and severity in the radiologist's words, so it can be used to select studies, create labels and train models that read and write reports.",
+          "Reports also carry risks. They can contain names, dates and places, so they need their own de-identification pass, consistent with any date shifting in the images. Our guide to [de-identifying medical images](/insights/de-identifying-medical-images) explains what that involves.",
+        ],
+      },
+      {
+        h2: "Populations and devices beyond the usual datasets",
+        paragraphs: [
+          "Imaging models are often trained and tested on data from a small number of hospitals and scanner types, and populations from India and much of Asia are scarce in [public imaging datasets](/insights/public-medical-imaging-datasets-limits). Data from new sites, devices and populations is what [external validation](/insights/external-validation-medical-ai) needs, and what regulators and buyers increasingly ask to see. Feasibility confirms the modalities, devices, population and report coverage available for a project.",
+        ],
+      },
+      {
+        h2: "Example uses",
+        list: [
+          "Fine-tuning a chest X-ray or CT model on studies from a population it has not seen.",
+          "Testing a model on a new country, site or scanner type before a regulatory submission.",
+          "Building image–report pairs for report generation or vision-language models.",
+          "Creating labels from report text for a specific finding, then checking them against the images.",
+          "Selecting a targeted cohort, such as a finding in one body area, for a focused study.",
+        ],
+      },
+    ],
+    related: ["public-medical-imaging-datasets-limits", "external-validation-medical-ai", "licensing-medical-imaging-data-checklist", "de-identifying-medical-images"],
   },
 ];
 
