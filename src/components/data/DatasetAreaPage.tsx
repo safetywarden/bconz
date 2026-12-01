@@ -5,10 +5,13 @@ import { Heading, Label } from "@/components/ui/typography";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { areas, type DatasetArea } from "@/content/datasets";
+import { postBySlug } from "@/content/posts";
+import { inline, inlineLinkClass } from "@/components/content/inline";
 
 /** A disease-area dataset page under /data. */
 export function DatasetAreaPage({ area: a }: { area: DatasetArea }) {
   const others = areas.filter((x) => x.slug !== a.slug);
+  const related = (a.related ?? []).map(postBySlug).filter((p) => p !== undefined);
   return (
     <main>
       <Section className="bg-slate-50">
@@ -79,6 +82,26 @@ export function DatasetAreaPage({ area: a }: { area: DatasetArea }) {
         </Container>
       </Section>
 
+      {a.guide && a.guide.length > 0 && (
+        <Section className="pt-0">
+          <Container>
+            <div className="mx-auto max-w-3xl space-y-5 text-base leading-8 text-slate-700">
+              {a.guide.map((g) => (
+                <div key={g.h2} className="space-y-4">
+                  <h2 className="pt-6 text-2xl font-semibold tracking-tight text-slate-950">{g.h2}</h2>
+                  {g.paragraphs?.map((t) => <p key={t}>{inline(t)}</p>)}
+                  {g.list && (
+                    <ul className="list-disc space-y-2 pl-6">
+                      {g.list.map((t) => <li key={t}>{inline(t)}</li>)}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
       <Section className="bg-slate-50">
         <Container>
           <div className="mx-auto max-w-4xl space-y-6">
@@ -117,6 +140,18 @@ export function DatasetAreaPage({ area: a }: { area: DatasetArea }) {
       <Section className="bg-slate-50">
         <Container>
           <div className="mx-auto max-w-4xl">
+            {related.length > 0 && (
+              <div className="mb-10">
+                <h2 className="text-xl font-semibold text-slate-950">Related reading</h2>
+                <ul className="mt-4 space-y-3">
+                  {related.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/insights/${p.slug}`} className={inlineLinkClass}>{p.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <h2 className="text-xl font-semibold text-slate-950">Other disease-area datasets</h2>
             <div className="mt-6 flex flex-wrap gap-3">
               {others.map((o) => (

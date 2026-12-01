@@ -1,27 +1,11 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
 import { posts, type Block, type Post } from "@/content/posts";
+import { inline, inlineLinkClass } from "@/components/content/inline";
 
-const linkClass = "font-semibold text-slate-950 underline underline-offset-4";
-
-/** Renders [text](href) links and **bold** inside article text; other text is plain. */
-function inline(text: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
-  let last = 0;
-  for (const m of text.matchAll(re)) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    out.push(m[3]
-      ? <strong key={m.index} className="text-slate-950">{m[3]}</strong>
-      : <Link key={m.index} href={m[2]} className={linkClass}>{m[1]}</Link>);
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
-}
+const linkClass = inlineLinkClass;
 
 function BlockView({ block }: { block: Block }) {
   if ("h2" in block) return <h2 className="pt-6 text-2xl font-semibold tracking-tight text-slate-950">{block.h2}</h2>;
