@@ -81,8 +81,52 @@ export const areas: DatasetArea[] = [
     dataTypes: ["Longitudinal EHR (diagnoses, procedures, medications)", "Visual acuity and intraocular pressure", "Retinal imaging such as OCT and fundus photographs, where available", "Treatment and procedure history"],
     faqs: [
       { q: "Do the ophthalmology datasets include retinal images (OCT or fundus)?", a: "Imaging availability varies by partner and is confirmed during feasibility, together with how images link to the clinical record." },
+      { q: "Is the data recorded per eye?", a: "Ophthalmology records usually note which eye a diagnosis, measurement or procedure applies to. How consistently this is recorded, and for which years, is confirmed during feasibility." },
+      { q: "Can the data support external validation of a retinal AI model?", a: "Often, yes. External validation needs data from sites, devices and populations outside a model's development cohort. Feasibility confirms the image types and devices available, the labels that can be derived and how images link to the record." },
+      { q: "Are treatments for geographic atrophy captured?", a: "Intravitreal injections are recorded as procedures and medications, including treatments approved for geographic atrophy in 2023, where they appear in the record. How many treated patients are available is confirmed during feasibility." },
       ...SHARED_FAQS("ophthalmology"),
     ],
+    guide: [
+      {
+        h2: "What an ophthalmology real-world dataset can contain",
+        paragraphs: [
+          "Eye disease is followed visit by visit, often for years, and usually one eye at a time. An ophthalmology dataset can bring together, where they are recorded:",
+        ],
+        list: [
+          "**Diagnoses** for AMD, diabetic retinopathy and glaucoma, with the eye affected and, for many codes, the stage or severity.",
+          "**Visual acuity** and **intraocular pressure** for each eye, over time.",
+          "**Visual field results** for glaucoma, where recorded.",
+          "**Procedures and injections**: intravitreal anti-VEGF injections, treatments for geographic atrophy, laser and glaucoma surgery.",
+          "**Medications**, including glaucoma eye drops, and systemic conditions such as diabetes with HbA1c.",
+          "**Retinal imaging** such as OCT and fundus photographs, and their reports, where available.",
+        ],
+      },
+      {
+        h2: "Why eye-level data matters",
+        paragraphs: [
+          "Each eye can follow its own course: one may need injections while the other stays stable. Outcomes such as vision loss or disease progression are therefore measured per eye, and a dataset needs to keep diagnoses, measurements and treatments tied to the right eye.",
+          "Since October 2016, US ICD-10-CM codes for AMD and diabetic retinopathy record which eye is affected, and codes for AMD, diabetic retinopathy and glaucoma also record stage or severity. Older records are often less specific. Visual acuity is recorded in different notations, such as Snellen fractions or logMAR, and has to be put on one scale before analysis. Feasibility checks how consistently each of these is recorded for the years your study needs.",
+        ],
+      },
+      {
+        h2: "Retinal AI: linking images to the clinical record",
+        paragraphs: [
+          "Ophthalmology was the first field to have an autonomous AI diagnostic authorised by the FDA, for diabetic retinopathy screening, in 2018. Retinal AI has grown since, and it faces a common problem: a model trained on images from a few sites and devices may not perform as well elsewhere. [External validation](/insights/external-validation-medical-ai) on data from new sites, devices and populations is what shows whether it does.",
+          "For that, images are most useful when linked to the clinical record: diagnoses and stage for labels, and later visits for outcomes such as progression or treatment. Images also carry identifiers of their own, in file headers and sometimes in the pixels, so they are [de-identified](/insights/de-identifying-medical-images) before release.",
+        ],
+      },
+      {
+        h2: "Example research questions",
+        list: [
+          "How fast does geographic atrophy progress in routine care, and how have treatments approved in 2023 been taken up?",
+          "How many anti-VEGF injections do patients with wet AMD or diabetic macular oedema receive, and how much vision do they keep?",
+          "Which patients with glaucoma progress despite treatment, judged by pressure, visual fields and further procedures?",
+          "How often does diabetic retinopathy screening lead to referral and treatment, and how quickly?",
+          "Does a retinal AI model hold up on images from sites and devices outside its development data?",
+        ],
+      },
+    ],
+    related: ["external-validation-medical-ai", "public-medical-imaging-datasets-limits", "de-identifying-medical-images"],
   },
   {
     slug: "neurology",
