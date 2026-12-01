@@ -14,7 +14,11 @@ import { webPageJsonLd } from "@/lib/seo/json-ld";
  */
 const path = "/readi" as const;
 
-export const metadata = createMetadata(getPageSeo(path));
+// noindex, follow: the hub would compete with /platform/readi (the indexed READi page) for the same searches.
+export const metadata = createMetadata({
+  ...getPageSeo(path),
+  robots: { index: false, follow: true },
+});
 
 const steps: Array<{ icon: IconName; title: string; text: string }> = [
   {

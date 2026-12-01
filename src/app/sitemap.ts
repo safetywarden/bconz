@@ -34,19 +34,32 @@ const sitemapConfig: Record<
     Record<`/insights/${(typeof posts)[number]["slug"]}`, { changeFrequency: "monthly"; priority: number }>),
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+// Pages left out of the sitemap: /readi is the readi.bconz.com hub (noindex); /platform/readi is the indexed READi page.
+const excluded = new Set<PublicRoute>(["/readi"]);
 
-  return [
-    ...sitemapRoutes.map((route) => {
+// Real publish dates only. A lastmod of "now" on every request teaches Google to ignore lastmod,
+// so pages without a known date omit it.
+const lastModifiedByPath = new Map<string, Date>(
+  posts.map((p) => [`/insights/${p.slug}`, new Date(p.published)]),
+);
+const latestPost = posts.reduce<Date | undefined>((latest, p) => {
+  const d = new Date(p.published);
+  return !latest || d > latest ? d : latest;
+}, undefined);
+if (latestPost) lastModifiedByPath.set("/insights", latestPost);
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return sitemapRoutes
+    .filter((route) => !excluded.has(route.path))
+    .map((route) => {
       const config = sitemapConfig[route.path];
+      const lastModified = lastModifiedByPath.get(route.path);
 
       return {
         url: new URL(route.path, metadataBase).toString(),
-        lastModified,
+        ...(lastModified ? { lastModified } : {}),
         changeFrequency: config.changeFrequency,
         priority: config.priority,
       };
-    }),
-  ];
+    });
 }
