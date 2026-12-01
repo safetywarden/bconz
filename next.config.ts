@@ -6,6 +6,18 @@ const nextConfig: NextConfig = {
     return [
       // HARM was renamed READi; keep old links and search results working.
       { source: "/platform/harm", destination: "/platform/readi", permanent: true },
+      // URLs from the old WordPress site (before the healthcare-data relaunch). They are still in
+      // search indexes and backlinks; send them to the nearest current page instead of a 404.
+      { source: "/contact-us", destination: "/contact", permanent: true },
+      { source: "/career", destination: "/about", permanent: true },
+      { source: "/author/:slug*", destination: "/about", permanent: true },
+      { source: "/category/:slug*", destination: "/insights", permanent: true },
+      { source: "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:slug*", destination: "/insights", permanent: true },
+      {
+        source: "/:page(services|proprty-management-services|project-progress-monitoring|progress-monitoring|sustainability|smart-mobility)",
+        destination: "/solutions",
+        permanent: true,
+      },
       // readi.bconz.com shows only the READi hub; every other page lives on www.
       {
         source: "/:path((?!readi$|api|_next)[^.]+)",

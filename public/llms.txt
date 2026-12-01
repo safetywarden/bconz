@@ -1,0 +1,44 @@
+# BCONZ
+
+> BCONZ enables trusted healthcare data partnerships for clinical, genomic, imaging and longitudinal research datasets for life sciences and AI.
+
+## Datasets
+
+- [EHR, Imaging and Real-World Datasets](https://www.bconz.com/data): De-identified EHR datasets, medical imaging and longitudinal real-world data for life sciences and healthcare AI, licensed through governed partnerships.
+- [Ophthalmology Datasets: AMD, DR and Glaucoma](https://www.bconz.com/data/ophthalmology)
+- [Neurology Datasets: Alzheimer's, MS and Migraine](https://www.bconz.com/data/neurology)
+- [Chronic Kidney Disease Datasets for Research](https://www.bconz.com/data/nephrology)
+- [COPD and Asthma Datasets for Research](https://www.bconz.com/data/respiratory)
+- [MASH (NASH) Datasets for Research and AI](https://www.bconz.com/data/metabolic)
+- [IBD Datasets: Crohn's Disease and Ulcerative Colitis](https://www.bconz.com/data/immunology)
+- [Medical Imaging Datasets with Reports](https://www.bconz.com/data/imaging)
+- [Request Healthcare Data for Research and AI](https://www.bconz.com/request-data)
+
+## Platform
+
+- [Real-World Data Platform for Research and AI](https://www.bconz.com/platform): Assess data readiness (READi), select sites and partners (PIA) and match datasets to research demand (DIA).
+- [READi: Healthcare Data Readiness Assessment for AI](https://www.bconz.com/platform/readi)
+- [PIA: Clinical Trial Site Selection & Data Partners](https://www.bconz.com/platform/pia)
+- [DIA: Healthcare Data Monetization for Data Partners](https://www.bconz.com/platform/dia)
+
+## For hospitals and labs
+
+- [Data Collaboration Programme for Hospitals and Labs](https://www.bconz.com/data-partners): License de-identified healthcare data to vetted research and AI teams. BCONZ never hosts your data.
+- [Responsible Data and Governance](https://www.bconz.com/responsible-data-governance)
+- [Responsible AI Principles](https://www.bconz.com/responsible-ai-principles)
+
+## Insights
+
+- [De-identifying medical images: why removing the DICOM header isn't enough](https://www.bconz.com/insights/de-identifying-medical-images)
+- [Free medical imaging datasets: where they fall short for commercial AI](https://www.bconz.com/insights/public-medical-imaging-datasets-limits)
+- [What 1,959 research papers say about missing healthcare data](https://www.bconz.com/insights/what-research-papers-say-about-missing-data)
+- [Licensing medical imaging data for AI: a buyer's checklist](https://www.bconz.com/insights/licensing-medical-imaging-data-checklist)
+- [External validation for medical AI: what a good test dataset looks like](https://www.bconz.com/insights/external-validation-medical-ai)
+- [Licensing de-identified hospital data for research: a guide for hospitals and labs](https://www.bconz.com/insights/hospital-data-licensing-guide)
+- [US–China Biotech Race: 7 Lessons for India](https://www.bconz.com/insights/india-biotech-lessons-us-china-race)
+
+## Optional
+
+- [About BCONZ](https://www.bconz.com/about)
+- [Healthcare Data Solutions for Life Sciences and AI](https://www.bconz.com/solutions)
+- [Contact](https://www.bconz.com/contact)
