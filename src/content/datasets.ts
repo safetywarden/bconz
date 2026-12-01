@@ -13,6 +13,8 @@
  * "may include", also confirmed in feasibility.
  */
 
+import type { PostSlug } from "@/content/posts";
+
 export type AreaSlug = "ophthalmology" | "neurology" | "nephrology" | "respiratory" | "metabolic" | "immunology" | "imaging";
 
 export type DatasetArea = {
@@ -35,6 +37,10 @@ export type DatasetArea = {
   partnerNote?: string;
   /** Dataset structured data; omitted where no single country applies. */
   coverage?: string;
+  /** Optional longer sections shown after the uses. Text may contain [links](/path) and **bold**. */
+  guide?: Array<{ h2: string; paragraphs?: string[]; list?: string[] }>;
+  /** Insight articles linked under "Related reading". */
+  related?: PostSlug[];
 };
 
 const SHARED_FAQS = (area: string) => [
@@ -150,8 +156,52 @@ export const areas: DatasetArea[] = [
     dataTypes: ["Longitudinal laboratory results (liver enzymes, lipids, HbA1c)", "Diagnoses and comorbidities", "Medications and treatment history", "Imaging and elastography, where available"],
     faqs: [
       { q: "Do the datasets use the new MASH / MASLD terminology?", a: "Records use the diagnosis codes in place at the time of care, so older records typically refer to NASH or NAFLD. Cohorts are defined across both the older and newer terminology." },
+      { q: "Can FIB-4 be calculated from the data?", a: "Yes, where age, AST, ALT and platelet count are recorded close together in time. How many patients have these inputs, and how often they are repeated, is confirmed during feasibility." },
+      { q: "Do the datasets include liver biopsy results?", a: "Liver biopsy is uncommon in routine care, so real-world MASH data relies mainly on non-invasive tests such as FIB-4 and elastography. Where pathology results are recorded, their availability is confirmed during feasibility." },
+      { q: "Are newer MASH treatments captured?", a: "Prescriptions recorded in the EHR can be included, such as MASH treatments approved since 2024 and GLP-1 receptor agonists. How recent the data is, and how many treated patients it holds, are confirmed during feasibility." },
       ...SHARED_FAQS("MASH"),
     ],
+    guide: [
+      {
+        h2: "What a MASH real-world dataset can contain",
+        paragraphs: [
+          "MASH develops over years, so its value in real-world data comes from following the same patients through routine care. A MASH dataset can bring together, where they are recorded:",
+        ],
+        list: [
+          "**Diagnoses** under both the older terms (NAFLD, NASH) and the newer ones (MASLD, MASH), with dates.",
+          "**Liver and metabolic labs over time**: ALT, AST, platelet count, GGT, lipids, HbA1c and glucose.",
+          "**Comorbidities** that drive progression: type 2 diabetes, obesity, high blood pressure, dyslipidaemia and cardiovascular disease.",
+          "**Medications**, including GLP-1 receptor agonists, diabetes and lipid treatments, and MASH-specific therapies approved since 2024.",
+          "**Imaging and elastography**, where performed, including reports that mention fatty liver.",
+          "**Liver outcomes**: cirrhosis, decompensation, liver cancer and transplant.",
+        ],
+      },
+      {
+        h2: "How MASH cohorts are defined",
+        paragraphs: [
+          "MASH is under-recorded: many patients never receive a diagnosis code, and codes don't say how much fibrosis is present. A cohort defined by codes alone misses most patients and over-represents those already seen by a liver specialist.",
+          "Cohorts are therefore defined with your criteria during feasibility, and can combine diagnosis codes in both terminologies, repeated liver enzymes, FIB-4 calculated from routine labs, elastography and imaging findings, and cardiometabolic risk factors. Patients with heavier alcohol use, viral hepatitis or other liver diseases can be excluded where the record allows. Our guide to [finding MASH patients in real-world data](/insights/mash-real-world-data) explains each signal and its limits.",
+        ],
+      },
+      {
+        h2: "Real-world data, trial data and public datasets",
+        paragraphs: [
+          "MASH trials enrol selected, biopsy-staged patients and follow them for a defined period. Public liver datasets are few and usually small. Real-world EHR data covers the much larger population seen in routine care, including people who would never enter a trial, over longer follow-up. It is also less uniform: tests are done when clinicians order them, not on a schedule. That is why feasibility checks how often the measures your study depends on, such as FIB-4 inputs, are actually recorded.",
+        ],
+      },
+      {
+        h2: "Example research questions",
+        list: [
+          "How fast do patients move between FIB-4 risk categories, and who progresses to cirrhosis?",
+          "How many patients in routine care would meet the criteria for treatments approved for fibrosis stages F2 to F3?",
+          "How are newly approved MASH treatments and GLP-1 receptor agonists being used, and in whom?",
+          "What are the cardiovascular and liver outcomes of patients with MASH and type 2 diabetes?",
+          "Does a non-invasive risk model hold up on a population outside its development cohort?",
+          "Where are the patients for a MASH trial, and how many meet the inclusion criteria?",
+        ],
+      },
+    ],
+    related: ["mash-real-world-data", "what-research-papers-say-about-missing-data", "omop-cdm-explained"],
   },
   {
     slug: "immunology",
