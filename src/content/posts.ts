@@ -17,7 +17,8 @@ export type PostSlug =
   | "external-validation-medical-ai"
   | "hospital-data-licensing-guide"
   | "india-biotech-lessons-us-china-race"
-  | "omop-cdm-explained";
+  | "omop-cdm-explained"
+  | "mash-real-world-data";
 
 export type Block =
   | { h2: string }
@@ -450,6 +451,48 @@ export const posts: Post[] = [
       {"text": "Blacketer C, et al. Increasing trust in real-world evidence through evaluation of observational data quality. Journal of the American Medical Informatics Association, 2021.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449628"},
       {"text": "Blacketer C, et al. Advancing real-world evidence through a federated health data network (EHDEN): descriptive study. Journal of Medical Internet Research, 2025.", "url": "https://www.jmir.org/2025/1/e74119"},
       {"text": "Kahn MG, et al. A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. eGEMs, 2016."},
+    ],
+  },
+  {
+    slug: "mash-real-world-data",
+    title: "Finding MASH patients in real-world data: why diagnosis codes aren't enough",
+    seoTitle: "MASH Real-World Data: Finding Patients in EHRs",
+    description:
+      "MASH is under-recorded in health records. How to find MASH patients in real-world EHR data with labs, FIB-4 and elastography, and what to ask of a dataset.",
+    keywords: ["MASH real world data", "NASH EHR data", "MASH dataset", "MASLD ICD-10", "FIB-4 EHR", "MASH patient identification", "real world evidence MASH"],
+    category: "Real-world data",
+    published: "2026-12-01",
+    readingTime: "7 min read",
+    body: [
+      {"p": "MASH now has approved treatments. The FDA approved resmetirom (Rezdiffra) in March 2024 and semaglutide (Wegovy) in August 2025, both for adults with MASH and moderate to advanced liver fibrosis without cirrhosis. Both approvals are accelerated: they rest on liver biopsy results, and confirmatory trials must still show fewer liver-related outcomes."},
+      {"p": "That creates demand for real-world evidence: who has MASH, how fast it progresses, who gets treated and what happens next. It also exposes an old problem. **Most people with MASLD or MASH aren't recorded as having it.**"},
+      {"h2": "NASH became MASH"},
+      {"p": "In June 2023, a multi-society Delphi consensus of 236 experts from 56 countries renamed the disease. Non-alcoholic fatty liver disease (NAFLD) became metabolic dysfunction-associated steatotic liver disease (MASLD), and non-alcoholic steatohepatitis (NASH) became metabolic dysfunction-associated steatohepatitis (MASH)."},
+      {"p": "The definition changed too. MASLD requires fat in the liver plus at least one of five cardiometabolic risk factors, such as excess weight, raised blood sugar or high blood pressure. A new category, MetALD, covers people with MASLD who also drink more than a low amount of alcohol."},
+      {"p": "For real-world data, the change means records before 2023 use the old terms. In the US ICD-10-CM code set, no new codes were created: MASLD and MASH were added as terms under the existing codes for fatty liver (K76.0) and NASH (K75.81). A cohort has to be defined across both the old and new language, in coded data and in clinical notes."},
+      {"h2": "Why diagnosis codes undercount MASH"},
+      {"p": "MASLD affects about three in ten adults worldwide. Health records don't come close to that. A study of primary-care records from four European countries found recorded NAFLD prevalence rose from 0.60% in 2007 to 1.85% in 2014, far below the roughly 20% or more estimated from population studies. The authors concluded the disease is substantially under-diagnosed and under-recorded."},
+      {"p": "There are several reasons:"},
+      {"ul": ["**It is silent.** Most patients have no symptoms until fibrosis is advanced.", "**There was little reason to look.** Until 2024 there was no approved treatment, so finding and recording the disease rarely changed care.", "**Codes are coarse.** K76.0 and K75.81 say nothing about fibrosis stage, which is what decides treatment eligibility.", "**Biopsy is rare.** Biopsy is the reference standard for diagnosing MASH and staging fibrosis, but in routine care few patients have one."]},
+      {"p": "A study that defines MASH by diagnosis code alone will miss most patients, and the ones it finds will skew towards people already under a liver specialist."},
+      {"h2": "What to look for instead"},
+      {"p": "Good MASH cohorts combine several signals from the record:"},
+      {"ul": ["**Liver enzymes over time.** Repeated ALT and AST results, not a single value.", "**FIB-4, calculated from routine labs.** FIB-4 uses age, AST, ALT and platelet count, so it can be calculated for many patients who were never formally assessed. In AASLD's 2023 guidance, a score below 1.3 means low risk of advanced fibrosis, 1.3 to 2.67 is indeterminate, and above 2.67 is high risk (the low-risk cut-off is 2.0 for people over 65).", "**Elastography.** Liver stiffness from vibration-controlled transient elastography (VCTE). In the same guidance, below 8 kPa is low risk and higher values call for specialist referral.", "**Imaging reports.** Ultrasound, CT and MRI reports often mention fatty liver in free text without any diagnosis code. Finding them needs text search or natural language processing.", "**Cardiometabolic risk factors.** Type 2 diabetes, obesity, high blood pressure and abnormal lipids are part of the MASLD definition and drive progression.", "**Alcohol and other causes.** Alcohol intake, viral hepatitis and medications that cause fatty liver must be checked to separate MASLD from MetALD and other liver diseases. Alcohol use is often poorly recorded."]},
+      {"h2": "Fibrosis stage is the variable that matters"},
+      {"p": "Both approved drugs are indicated for fibrosis stages F2 to F3, not for early disease and not for cirrhosis. Most real-world questions, from eligibility and treatment patterns to progression and outcomes, depend on knowing the stage. With biopsy rare, real-world studies rely on non-invasive tests as proxies. So the share of patients with FIB-4 inputs and elastography results, and how often they are repeated, often decides whether a dataset can answer the question at all."},
+      {"h2": "The treatment era raises new questions"},
+      {"ul": ["**Who gets treated?** Uptake of resmetirom and semaglutide, and how patients are selected, outside trial criteria.", "**Do outcomes follow?** Accelerated approvals need evidence that treatment reduces cirrhosis, liver failure and liver cancer. Long follow-up in real-world data can add to the confirmatory trials.", "**GLP-1 confounding.** Many patients take GLP-1 receptor agonists for diabetes or weight loss. Separating MASH-directed treatment from metabolic treatment needs dose, indication and timing."]},
+      {"h2": "Questions to ask of a MASH dataset"},
+      {"ol": ["How is the cohort defined: codes only, or codes plus labs, imaging and notes?", "Does it cover both NAFLD/NASH and MASLD/MASH terminology across the years?", "For what share of patients can FIB-4 be calculated, and how often is it repeated?", "How many patients have elastography or liver imaging, and are the reports included?", "How is alcohol use captured, and how are MetALD and other liver diseases excluded?", "How long is follow-up, and are cirrhosis, liver cancer, transplant and death captured?", "Are treatments recorded with start dates, doses and indications?"]},
+      {"p": "Researchers say in print what their data lacked; [our analysis of 1,959 papers](/insights/what-research-papers-say-about-missing-data) shows how often follow-up and population gaps come up. BCONZ licenses governed, de-identified US EHR data for MASH research, with longitudinal liver labs and comorbidity history: see [MASH (NASH) datasets](/data/metabolic) or [request data](/request-data)."},
+    ],
+    references: [
+      {"text": "Rinella ME, et al. A multisociety Delphi consensus statement on new fatty liver disease nomenclature. Hepatology, 2023.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653297"},
+      {"text": "Rinella ME, et al. AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease. Hepatology, 2023.", "url": "https://pubmed.ncbi.nlm.nih.gov/36727674/"},
+      {"text": "Younossi ZM, et al. The global epidemiology of nonalcoholic fatty liver disease (NAFLD) and nonalcoholic steatohepatitis (NASH): a systematic review. Hepatology, 2023."},
+      {"text": "Alexander M, et al. Real-world data reveal a diagnostic gap in non-alcoholic fatty liver disease. BMC Medicine, 2018.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6088429"},
+      {"text": "US Food and Drug Administration. FDA approves first treatment for patients with liver scarring due to fatty liver disease. 14 March 2024.", "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-patients-liver-scarring-due-fatty-liver-disease"},
+      {"text": "US Food and Drug Administration. FDA approves treatment for serious liver disease known as MASH. August 2025.", "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash"},
     ],
   },
 ];
