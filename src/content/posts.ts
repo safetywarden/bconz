@@ -16,7 +16,8 @@ export type PostSlug =
   | "licensing-medical-imaging-data-checklist"
   | "external-validation-medical-ai"
   | "hospital-data-licensing-guide"
-  | "india-biotech-lessons-us-china-race";
+  | "india-biotech-lessons-us-china-race"
+  | "omop-cdm-explained";
 
 export type Block =
   | { h2: string }
@@ -410,6 +411,45 @@ export const posts: Post[] = [
       {"text": "Amendments to the clinical trial rules: a welcome shift in the current regulatory landscape. Chambers and Partners, 2026.", "url": "https://chambers.com/articles/amendments-to-the-clinical-trial-rules-a-welcome-shift-in-the-current-regulatory-landscape"},
       {"text": "CDSCO reforms cut trial approval timelines by over 50%: DCGI. Indian Pharma Post, April 2026.", "url": "https://www.indianpharmapost.com/drug-approval/lite/cdsco-reforms-cut-trial-approval-timelines-by-over-50-dcgi-dr-rajeev-raghuvanshi-19713"},
       {"text": "India's CRDMO sector could gain USD 700 million annually from China+1 shift: Jefferies. Tribune India, June 2026.", "url": "https://www.tribuneindia.com/news/business/indias-crdmo-sector-could-gain-usd-700-million-annually-from-china1-shift-jefferies/"},
+    ],
+  },
+  {
+    slug: "omop-cdm-explained",
+    title: "OMOP CDM explained: what converting hospital data involves, and why buyers ask for it",
+    seoTitle: "OMOP CDM for Hospitals: What Conversion Involves",
+    description:
+      "What the OMOP Common Data Model is, why research and AI buyers ask for it, and what converting hospital EHR data to OMOP involves, step by step.",
+    keywords: ["OMOP CDM", "OMOP common data model", "convert EHR to OMOP", "OMOP ETL", "OMOP for hospitals", "OHDSI", "common data model healthcare"],
+    category: "Data standards",
+    published: "2026-12-01",
+    readingTime: "7 min read",
+    body: [
+      {"p": "Ask a pharmaceutical company or a research network what format they want hospital data in, and the answer is increasingly the same: **OMOP**. The OMOP Common Data Model (CDM) is the most widely used open standard for analysing health records across institutions. In Europe alone, the EHDEN project standardised more than 200 data sources from 30 countries to it."},
+      {"p": "For a hospital or lab, that raises practical questions. What is OMOP? Why do buyers care? And what does converting your data actually involve?"},
+      {"h2": "What the OMOP CDM is"},
+      {"p": "OMOP is a shared database design for observational health data. It is maintained by OHDSI (Observational Health Data Sciences and Informatics), an open, international research community. Every hospital's EHR stores data differently: different tables, different local codes, different ways of recording a visit. OMOP gives all of them the same shape."},
+      {"p": "It does this in two ways:"},
+      {"ul": ["**A common structure.** Data goes into standard tables: PERSON for each patient, VISIT_OCCURRENCE for encounters, CONDITION_OCCURRENCE for diagnoses, DRUG_EXPOSURE for medicines, MEASUREMENT for lab results and vital signs, PROCEDURE_OCCURRENCE, OBSERVATION and others.", "**A common vocabulary.** Local codes are mapped to standard concepts: SNOMED CT for conditions, RxNorm for drugs, LOINC for lab tests. An ICD-10 code entered in one hospital and a local diagnosis code in another end up as the same concept."]},
+      {"p": "Version 5.4 is the current version of the model in OHDSI's documentation."},
+      {"h2": "Why buyers ask for OMOP"},
+      {"ul": ["**One analysis runs everywhere.** A study written once can run unchanged on every OMOP database. That is how OHDSI and EHDEN run network studies across dozens of sites without moving patient data.", "**Faster evaluation.** A buyer can judge a dataset's fit with standard tools, such as ACHILLES for data characterisation, instead of learning a new schema for every hospital.", "**Combining sources.** Data from several hospitals can be pooled or compared, which matters for external validation and under-represented populations.", "**A known quality bar.** OHDSI's Data Quality Dashboard runs more than 3,000 automated checks on an OMOP database, grouped into conformance, completeness and plausibility."]},
+      {"p": "For a data owner, that means OMOP-formatted data is easier to evaluate, easier to license, and can take part in federated studies where the data never leaves your systems."},
+      {"h2": "What converting to OMOP involves"},
+      {"p": "Conversion is an ETL project: extract, transform, load. OHDSI provides free tools for most steps."},
+      {"ol": ["**Profile the source data.** OHDSI's WhiteRabbit scans your database and reports every table, field and value frequency. This is where gaps and inconsistencies first show up.", "**Design the mapping.** Decide how each source table and field maps to OMOP tables, usually documented with Rabbit-in-a-Hat. Visits, episodes and dates need the most thought.", "**Map local codes to standard concepts.** Standard vocabularies are downloaded from Athena. Codes that already use ICD-10, LOINC or SNOMED CT map largely through existing relationships; local lab codes, drug names and free-text entries need manual mapping, often with the Usagi tool. This is usually the largest piece of work.", "**Build and run the ETL.** Write the transformation code and load the data into an OMOP database.", "**Check quality.** Run the Data Quality Dashboard and ACHILLES, fix what fails, and repeat.", "**Plan for updates.** If your data grows, the ETL has to run again on a schedule, and vocabularies are updated regularly."]},
+      {"h2": "What OMOP does not do"},
+      {"ul": ["**It is not de-identification.** OMOP can hold identifiable data. De-identification is a separate step, and it should happen before anything leaves your institution ([our guide to de-identifying images](/insights/de-identifying-medical-images) covers some of what is involved).", "**It does not fix poor source data.** If diagnoses are rarely coded or lab units are inconsistent, OMOP makes that visible rather than solving it.", "**It does not hold everything.** Images, waveforms and the full text of notes need extensions or separate handling. Free-text notes can sit in the NOTE table, but extracting meaning from them is a separate task.", "**It is not a licence.** Converting to OMOP doesn't settle governance, consent or permitted uses. Those still come first ([our hospital licensing guide](/insights/hospital-data-licensing-guide))."]},
+      {"h2": "Questions to answer before you start"},
+      {"ol": ["Which data do buyers actually want from us, and is all of it worth converting?", "How consistently are diagnoses, medicines and lab tests coded today?", "How many local codes are there, and who can map them clinically?", "Who will maintain the ETL when source systems or vocabularies change?", "Will the OMOP database be shared as de-identified extracts, used for federated analysis, or both?"]},
+      {"p": "The second and third questions decide most of the cost. A [data readiness assessment](/platform/readi) answers them from your own data, inside your network, before you commit to a conversion. If you're a hospital or lab considering research partnerships, see the [Data Collaboration Programme](/data-partners) or [talk to us](/contact)."},
+    ],
+    references: [
+      {"text": "OHDSI. OMOP Common Data Model documentation.", "url": "https://ohdsi.github.io/CommonDataModel/"},
+      {"text": "OHDSI. The Book of OHDSI, 2021.", "url": "https://ohdsi.github.io/TheBookOfOhdsi/"},
+      {"text": "OHDSI. Data Quality Dashboard: check type descriptions.", "url": "https://ohdsi.github.io/DataQualityDashboard/articles/CheckTypeDescriptions"},
+      {"text": "Blacketer C, et al. Increasing trust in real-world evidence through evaluation of observational data quality. Journal of the American Medical Informatics Association, 2021.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449628"},
+      {"text": "Blacketer C, et al. Advancing real-world evidence through a federated health data network (EHDEN): descriptive study. Journal of Medical Internet Research, 2025.", "url": "https://www.jmir.org/2025/1/e74119"},
+      {"text": "Kahn MG, et al. A harmonized data quality assessment terminology and framework for the secondary use of electronic health record data. eGEMs, 2016."},
     ],
   },
 ];
