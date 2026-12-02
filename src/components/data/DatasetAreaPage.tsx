@@ -130,7 +130,7 @@ export function DatasetAreaPage({ area: a }: { area: DatasetArea }) {
             {a.faqs.map((f) => (
               <details key={f.q} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm">
                 <summary className="cursor-pointer text-base font-semibold text-slate-950 outline-none">{f.q}</summary>
-                <p className="mt-4 text-sm leading-7 text-slate-600">{f.a}</p>
+                <p className="mt-4 text-sm leading-7 text-slate-600">{inline(f.a)}</p>
               </details>
             ))}
           </div>
