@@ -71,6 +71,10 @@ export const products: ProductContent[] = [
         body: "Healthcare AI projects fail most often on the data, not the model: too little follow-up to define outcomes, labels trapped in free text, or identifiers that block access. A data readiness assessment for AI surfaces those issues before a model development or validation project is scoped.",
       },
       {
+        heading: "DICOM de-identification",
+        body: "For imaging, READi applies the DICOM standard's confidentiality profile to the header, keeps studies linked with consistent replacement identifiers, and removes text burned into the pixels. Images it can't verify as clean are held back. [How READi de-identifies DICOM images](/platform/readi/dicom-de-identification).",
+      },
+      {
         heading: "A governance-first assessment",
         body: "READi is also a data governance readiness assessment. Because it counts identifier columns and never outputs their values, it gives governance and ethics committees an evidence base for de-identification planning without exposing patient information during the assessment itself.",
       },

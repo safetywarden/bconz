@@ -96,6 +96,7 @@ export const posts: Post[] = [
         "Which legal route applies (for example HIPAA Safe Harbor or Expert Determination), and can you show the documentation?",
       ] },
       { p: "If a supplier can answer the first question but not the second, the dataset probably still contains names." },
+      { p: "Hospitals that want to do this in-house can see [how READi de-identifies DICOM images](/platform/readi/dicom-de-identification) inside their own network." },
       { p: "We ask these questions of every data source before we work with it. If you need de-identified imaging data with reports for research or AI development, see [medical imaging datasets](/data/imaging) or [tell us what you need](/request-data)." },
     ],
     references: [
