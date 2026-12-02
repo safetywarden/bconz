@@ -17,7 +17,8 @@
 ## Platform
 
 - [Real-World Data Platform for Research and AI](https://www.bconz.com/platform): Assess data readiness (READi), select sites and partners (PIA) and match datasets to research demand (DIA).
-- [READi: Healthcare Data Readiness Assessment for AI](https://www.bconz.com/platform/readi)
+- [READi: Healthcare Data Readiness: Is Your Data Ready for AI?](https://www.bconz.com/platform/readi)
+- [DICOM De-identification Software for Hospitals](https://www.bconz.com/platform/readi/dicom-de-identification): READi de-identifies DICOM headers, UIDs, dates and burned-in pixel text inside the hospital network; each release is approved by the hospital.
 - [PIA: Clinical Trial Site Selection & Data Partners](https://www.bconz.com/platform/pia)
 - [DIA: Healthcare Data Monetization for Data Partners](https://www.bconz.com/platform/dia)
 

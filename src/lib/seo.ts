@@ -17,6 +17,7 @@ export type PublicRoute =
   | "/solutions"
   | "/platform"
   | "/platform/readi"
+  | "/platform/readi/dicom-de-identification"
   | "/platform/pia"
   | "/platform/dia"
   | "/readi"
@@ -214,6 +215,20 @@ export const pageSeo: Record<PublicRoute, PageSeo> = {
       "healthcare data readiness",
       "data readiness checklist",
       "data governance readiness assessment",
+    ],
+  },
+  "/platform/readi/dicom-de-identification": {
+    path: "/platform/readi/dicom-de-identification",
+    title: "DICOM De-identification Software for Hospitals",
+    description:
+      "De-identify DICOM inside your network: Annex E header profile, consistent UIDs, date shifting and burned-in text removal, each release approved by you.",
+    keywords: [
+      "dicom de-identification",
+      "dicom deidentification software",
+      "dicom de-identification solution",
+      "dicom anonymization",
+      "burned-in annotation removal",
+      "de-identify dicom images",
     ],
   },
   "/platform/pia": {

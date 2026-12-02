@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { inline } from "@/components/content/inline";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Heading, Label } from "@/components/ui/typography";
@@ -63,7 +64,7 @@ export function ProductPage({ product: p }: { product: ProductContent }) {
             {p.sections.map((s) => (
               <section key={s.heading} className="space-y-4">
                 <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">{s.heading}</h2>
-                {s.body && <p className="text-base leading-8 text-slate-700">{s.body}</p>}
+                {s.body && <p className="text-base leading-8 text-slate-700">{inline(s.body)}</p>}
                 {s.bullets && (
                   <ul className="list-disc space-y-2 pl-6 text-base leading-7 text-slate-700">
                     {s.bullets.map((b) => <li key={b}>{b}</li>)}
