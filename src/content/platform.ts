@@ -174,7 +174,7 @@ export const products: ProductContent[] = [
       },
       {
         heading: "Responsible healthcare data monetization",
-        body: "DIA never guesses email addresses, scrapes social profiles or uses purchased lists. Contacts are limited to details published so people could be contacted, each stored with its source and lawful basis, and opt-outs are honoured across every search and export.",
+        body: "DIA never guesses email addresses, scrapes social profiles or uses purchased lists. Contacts are limited to details published so people could be contacted, each stored with its source and lawful basis, and opt-outs are honoured across every search and export. [Data monetization in healthcare: the models and the risks](/insights/data-monetization-in-healthcare).",
       },
     ],
     faqs: [
