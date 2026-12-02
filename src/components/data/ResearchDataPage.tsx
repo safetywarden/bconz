@@ -7,16 +7,6 @@ import { Section } from "@/components/layout/section";
 import { Icon } from "@/components/ui/icon";
 import { areas } from "@/content/datasets";
 
-const ecosystemSteps = [
-  "Clinical Data",
-  "Genomics",
-  "Multiomics",
-  "Medical Imaging",
-  "Digital Pathology",
-  "Real World Data",
-  "Research Insights",
-];
-
 import type { IconName } from "@/components/ui/icon";
 
 const modalities: Array<{
@@ -26,52 +16,22 @@ const modalities: Array<{
   uses: string[];
 }> = [
   {
-    name: "Longitudinal Clinical Data",
+    name: "Longitudinal EHR data (US)",
     icon: "clinical",
-    description: "Patient journeys, encounters, diagnoses and treatment histories assembled for research-ready cohorts.",
-    uses: ["Outcome studies", "Cohort definition", "Epidemiology"],
+    description: "De-identified EMR/EHR records over time, in six disease areas. Records may include diagnoses, procedures, medications, lab results and visit history, where recorded.",
+    uses: ["Natural history and outcome studies", "Treatment patterns", "Cohort definition and feasibility"],
   },
   {
-    name: "Genomics",
-    icon: "genomics",
-    description: "Sequencing, variant calls and sample metadata paired with clinical context for precision discovery.",
-    uses: ["Target identification", "Biomarker research", "Population genomics"],
-  },
-  {
-    name: "Transcriptomics",
-    icon: "multiomics",
-    description: "RNA expression profiles linked to sample and clinical data for functional and translational studies.",
-    uses: ["Gene expression analysis", "Pathway modeling", "Disease stratification"],
-  },
-  {
-    name: "Proteomics",
-    icon: "biospecimen",
-    description: "Protein measurements curated with sample provenance for mechanism research and therapeutic discovery.",
-    uses: ["Target validation", "Biological signatures", "Drug response modeling"],
-  },
-  {
-    name: "Medical Imaging",
+    name: "Medical imaging with reports",
     icon: "imaging",
-    description: "Radiology and clinical imaging datasets prepared for advanced visual analytics and AI training.",
-    uses: ["Imaging biomarkers", "Model development", "Phenotype extraction"],
+    description: "X-ray, CT, MRI, ultrasound and echo studies with their clinical reports, from partner networks in the United States and India. Early access is open.",
+    uses: ["Model training", "External validation", "Imaging biomarkers"],
   },
   {
-    name: "Digital Pathology",
-    icon: "pathology",
-    description: "High-resolution pathology data aligned with clinical endpoints for research-grade histopathology studies.",
-    uses: ["Tissue phenotyping", "Algorithm validation", "Digital diagnostics"],
-  },
-  {
-    name: "Biospecimens",
-    icon: "biospecimen",
-    description: "Linked specimen metadata and provenance information that support translational research and assay development.",
-    uses: ["Biomarker discovery", "Sample tracking", "Translational studies"],
-  },
-  {
-    name: "Real World Data",
-    icon: "realworld",
-    description: "Claims, device, and longitudinal care records curated to complement clinical and molecular datasets.",
-    uses: ["Health economics", "Patient journey analysis", "Post-market research"],
+    name: "Not offered today",
+    icon: "research",
+    description: "Genomics and other omics, digital pathology, biospecimens and claims data are not part of our catalogue. If your study needs them, tell us and we'll say plainly whether we can help.",
+    uses: [],
   },
 ];
 
@@ -148,11 +108,6 @@ const faqs = [
       "Longitudinal patient histories are a core part of our research-ready datasets, enabling studies over time and outcomes analysis.",
   },
   {
-    question: "Can genomic data be linked?",
-    answer:
-      "Genomic and molecular data can be linked to clinical and outcomes records within trusted data partnerships.",
-  },
-  {
     question: "How are research projects reviewed?",
     answer:
       "Each project is reviewed for purpose, governance, data suitability and partner commitments before work begins.",
@@ -180,9 +135,10 @@ export function ResearchDataPage() {
                 EHR datasets and real-world data for research and AI
               </h1>
               <p className="text-lg leading-8 text-slate-700">
-                BCONZ provides de-identified EHR datasets and longitudinal patient data from US EMR/EHR sources — across
-                ophthalmology, nephrology, neurology, respiratory, metabolic and immunology — alongside genomic, imaging and
-                other real-world data through governed healthcare data partnerships.
+                BCONZ licenses de-identified EHR datasets and longitudinal patient data from US EMR/EHR sources across
+                ophthalmology, nephrology, neurology, respiratory, metabolic liver disease and inflammatory bowel disease, and
+                medical imaging with clinical reports through early access. The cohort for each study is confirmed during
+                feasibility.
               </p>
               <p className="text-base leading-7 text-slate-700">
                 Explore how these data capabilities support <Link href="/solutions" className="font-semibold text-slate-950 underline underline-offset-4">life sciences and healthcare AI solutions</Link>, or discuss an institution-led collaboration through our <Link href="/data-partners" className="font-semibold text-slate-950 underline underline-offset-4">healthcare data partnership pathway</Link>.
@@ -227,39 +183,13 @@ export function ResearchDataPage() {
         </Container>
       </Section>
 
-      <Section>
-        <Container>
-          <div className="mx-auto max-w-4xl space-y-6 text-center">
-            <Label>Research Data Ecosystem</Label>
-            <Heading>Modern research combines multiple data modalities</Heading>
-            <Subheading>
-              The strongest scientific programs connect clinical, molecular, imaging and real-world sources rather than relying on isolated datasets.
-            </Subheading>
-          </div>
-
-          <div className="mt-12 space-y-4">
-            {ecosystemSteps.map((step, index) => (
-              <div key={step} className="flex items-center gap-4 rounded-[1.75rem] border border-slate-200 bg-white px-6 py-5 shadow-sm">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-950 text-white">
-                  {index + 1}
-                </div>
-                <p className="text-base font-semibold text-slate-950">{step}</p>
-                {index < ecosystemSteps.length - 1 ? (
-                  <span className="ml-auto text-2xl leading-none text-slate-300">↓</span>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
       <Section className="bg-slate-50">
         <Container>
           <div className="mx-auto max-w-4xl space-y-6 text-center">
-            <Label>Research Data Modalities</Label>
-            <Heading>Data types built for scientific collaboration</Heading>
+            <Label>Data types</Label>
+            <Heading>What you can license today</Heading>
             <Subheading>
-              Research-ready healthcare data is organized for researchers, sponsors and healthcare organizations through governed collaboration, not open-ended data brokerage.
+              Two kinds of de-identified clinical data, each licensed for a defined purpose. What a dataset contains is confirmed during feasibility, before any agreement.
             </Subheading>
           </div>
 
@@ -271,6 +201,7 @@ export function ResearchDataPage() {
                 </div>
                 <h3 className="mt-6 text-xl font-semibold text-slate-950">{item.name}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-600">{item.description}</p>
+                {item.uses.length > 0 ? (
                 <div className="mt-5 space-y-2">
                   <p className="text-sm font-semibold text-slate-900">Typical Research Uses</p>
                   <ul className="list-disc space-y-1 pl-5 text-sm leading-6 text-slate-600">
@@ -279,6 +210,7 @@ export function ResearchDataPage() {
                     ))}
                   </ul>
                 </div>
+                ) : null}
               </Card>
             ))}
           </div>
