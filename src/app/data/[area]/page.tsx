@@ -45,7 +45,7 @@ export default async function Page({ params }: Params) {
         creator: { "@id": "https://www.bconz.com/#organization" },
         ...(a.coverage === "" ? {} : { spatialCoverage: a.coverage ?? "United States" }),
       }} />
-      <JsonLd id={`ld-data-${a.slug}-faq`} data={faqJsonLd(a.faqs)} />
+      <JsonLd id={`ld-data-${a.slug}-faq`} data={faqJsonLd(a.faqs.map((f) => ({ q: f.q, a: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") })))} />
       <DatasetAreaPage area={a} />
     </>
   );
