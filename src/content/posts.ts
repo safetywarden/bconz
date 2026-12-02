@@ -18,7 +18,8 @@ export type PostSlug =
   | "hospital-data-licensing-guide"
   | "india-biotech-lessons-us-china-race"
   | "omop-cdm-explained"
-  | "mash-real-world-data";
+  | "mash-real-world-data"
+  | "data-monetization-in-healthcare";
 
 export type Block =
   | { h2: string }
@@ -317,7 +318,7 @@ export const posts: Post[] = [
       {"p": "Headers, text burned into images, faces in head scans and free-text reports all need treatment ([our guide](/insights/de-identifying-medical-images)). Dates are usually shifted rather than removed, to keep timelines intact. The method should be documented and checked."},
       {"h2": "5. Choose a sharing model"},
       {"ul": ["**Licensing de-identified extracts.** The data leaves under a licence for a defined purpose and term.", "**Federated or remote access.** The data stays on your systems; researchers run analyses or train models without taking it away.", "**Working through a partner.** A partner finds buyers, handles contracts and delivery, and shares the licensing revenue with you."]},
-      {"p": "Each option trades control, effort and income differently."},
+      {"p": "Each option trades control, effort and income differently. [How the main data monetization models compare](/insights/data-monetization-in-healthcare)."},
       {"h2": "6. What you get back"},
       {"p": "Licensing revenue; research collaborations and co-authorship; a better-organised archive; and research that includes your patients' population. Set realistic expectations: income depends on demand for your specific data and builds over time."},
       {"h2": "7. Questions to ask any partner"},
@@ -494,6 +495,47 @@ export const posts: Post[] = [
       {"text": "Alexander M, et al. Real-world data reveal a diagnostic gap in non-alcoholic fatty liver disease. BMC Medicine, 2018.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6088429"},
       {"text": "US Food and Drug Administration. FDA approves first treatment for patients with liver scarring due to fatty liver disease. 14 March 2024.", "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-patients-liver-scarring-due-fatty-liver-disease"},
       {"text": "US Food and Drug Administration. FDA approves treatment for serious liver disease known as MASH. August 2025.", "url": "https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-treatment-serious-liver-disease-known-mash"},
+    ],
+  },
+  {
+    slug: "data-monetization-in-healthcare",
+    title: "Data monetization in healthcare: what it means for hospitals",
+    seoTitle: "Data Monetization in Healthcare: Models and Risks",
+    description:
+      "What data monetization in healthcare means for hospitals: the models, who pays and why, why market estimates differ, and how to do it without losing trust.",
+    keywords: ["data monetization in healthcare", "healthcare data monetization market", "healthcare data monetization models", "hospital data monetization", "monetize hospital data responsibly"],
+    category: "Data partnerships",
+    published: "2026-12-02",
+    readingTime: "5 min read",
+    body: [
+      {"p": "\"Data monetization\" sounds like selling patient records. For a hospital it should mean something narrower: earning a return from data the hospital already holds, through uses that patients, regulators and its own clinicians would accept. The difference between the two is most of what this article is about."},
+      {"h2": "Two kinds of data monetization"},
+      {"p": "**Internal:** using your own data to cut costs or improve care, through analytics on length of stay, readmissions, theatre use or supply waste. The value comes back as savings, not revenue."},
+      {"p": "**External:** letting others use your data, in a governed form, for research, product development or evidence generation, and being paid or rewarded for it. This is what most hospitals mean when they ask about data monetization, and what the rest of this article covers."},
+      {"h2": "The models"},
+      {"ul": ["**Selling identifiable data.** Not an option. In the United States, HIPAA generally requires patient authorization for any sale of protected health information. Most other data protection laws, including India's DPDP Act 2023 and the GDPR, make this impractical or unlawful.", "**Licensing de-identified data.** Extracts with identifiers removed are licensed for a defined purpose and term. Most commercial use takes this form. [How hospital data licensing works](/insights/hospital-data-licensing-guide).", "**Federated or remote access.** The data stays on your systems. Approved researchers run analyses or train models without taking it away. You keep more control, but it needs more technical setup.", "**Aggregate insights.** Counts, rates and trends with no patient-level data released, for example to help a sponsor plan a trial.", "**Research partnerships.** Co-authorship, funded studies or co-development of a product, sometimes alongside payment.", "**Working through a partner.** A partner finds buyers, handles contracts and delivery, and shares the revenue."]},
+      {"h2": "Who pays, and for what"},
+      {"p": "Pharmaceutical and biotech companies, contract research organisations, healthcare AI developers and academic groups. They pay for data that fills a gap they can't fill elsewhere: long follow-up, images with reports, under-represented populations, rare conditions, or a region with little published data."},
+      {"p": "Researchers often say what they're missing. In [our analysis of 1,959 papers](/insights/what-research-papers-say-about-missing-data), almost half say their evidence came from a single centre. Demand is specific, so a large archive is not automatically a valuable one. [DIA](/platform/dia) shows who has published a need for data like yours."},
+      {"h2": "Why market estimates disagree"},
+      {"p": "Search \"healthcare data monetization market\" and you'll find reports with very different numbers. Mostly that's because they measure different things. Some count only the software and services that help organisations analyse their own data, the internal kind. Others include data licensing, analytics platforms or the wider real-world data industry."},
+      {"p": "For a hospital, the market size matters less than one question: is there demand for your data, and from whom? Plan on that, not on a headline figure."},
+      {"h2": "What makes hospital data valuable"},
+      {"ul": ["**Follow-up:** patients seen more than once, over years.", "**Linkage:** images with their reports, lab results with diagnoses, treatment with outcomes.", "**Consistent coding:** diagnoses, drugs and tests recorded in standard codes rather than free text.", "**Populations missing from research:** data from India and much of Asia is scarce in the datasets most research and AI is built on.", "**Clean provenance:** a clear record of where the data came from, what patients agreed to and how it was de-identified."]},
+      {"p": "A [data readiness assessment](/platform/readi) shows which of these your data can support before anything is promised."},
+      {"h2": "The risks"},
+      {"p": "The biggest risk is losing patients' and the public's trust, not a fine. In 2017 the UK Information Commissioner's Office found that the Royal Free London NHS Foundation Trust had not complied with data protection law when it gave the records of about 1.6 million patients to Google DeepMind to test a clinical app. No data was sold, but patients hadn't expected that use, and the case still shapes how hospitals in the UK and elsewhere think about sharing."},
+      {"p": "Guardrails that protect a hospital:"},
+      {"ul": ["de-identification that covers records, notes, images and reports, checked and documented ([what full image de-identification involves](/insights/de-identifying-medical-images))", "ethics approval or a waiver for secondary use, and a check of what patients consented to", "licences that name the permitted use, ban re-identification and onward transfer, and let you refuse a buyer", "transparency: being able to explain any arrangement to a patient or a journalist without embarrassment"]},
+      {"h2": "Where to start"},
+      {"ol": ["Find out whether there is demand for your data, and from whom.", "Assess what your data can actually support.", "Agree governance internally before talking to buyers.", "Choose a model: licensing, federated access, insights or a partner."]},
+      {"p": "The [BCONZ Data Collaboration Programme](/data-partners) works with hospitals, labs and imaging centres on all four: demand, readiness, de-identification and licensing, with a share of licensing revenue and your approval for every buyer."}
+    ],
+    references: [
+      {"text": "US Department of Health and Human Services: Guidance regarding methods for de-identification of protected health information under HIPAA", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html"},
+      {"text": "HIPAA Privacy Rule, 45 CFR 164.502(a)(5)(ii): sale of protected health information"},
+      {"text": "UK Information Commissioner's Office: Royal Free – Google DeepMind trial failed to comply with data protection law (July 2017)"},
+      {"text": "Digital Personal Data Protection Act, 2023 (India)"}
     ],
   },
 ];

@@ -39,6 +39,7 @@
 - [US–China Biotech Race: 7 Lessons for India](https://www.bconz.com/insights/india-biotech-lessons-us-china-race)
 - [OMOP CDM explained: what converting hospital data involves, and why buyers ask for it](https://www.bconz.com/insights/omop-cdm-explained)
 - [Finding MASH patients in real-world data: why diagnosis codes aren't enough](https://www.bconz.com/insights/mash-real-world-data)
+- [Data monetization in healthcare: what it means for hospitals](https://www.bconz.com/insights/data-monetization-in-healthcare)
 
 ## Optional
 
