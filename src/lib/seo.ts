@@ -61,9 +61,9 @@ export const pageSeo: Record<PublicRoute, PageSeo> = {
   },
   "/data": {
     path: "/data",
-    title: "EHR, Imaging and Real-World Datasets",
+    title: "Licensed Clinical Data for Research: EHR and Imaging",
     description:
-      "De-identified EHR datasets, medical imaging and longitudinal real-world data for life sciences and healthcare AI, licensed through governed partnerships.",
+      "BCONZ licenses de-identified clinical data for research and AI: longitudinal US EHR records and medical imaging with reports, under a data use agreement.",
     keywords: [
       "ehr datasets",
       "de-identified ehr data",
@@ -205,9 +205,9 @@ export const pageSeo: Record<PublicRoute, PageSeo> = {
   },
   "/platform/readi": {
     path: "/platform/readi",
-    title: "Healthcare Data Readiness Assessment for AI",
+    title: "Healthcare Data Readiness: Is Your Data Ready for AI?",
     description:
-      "Data readiness assessment for hospitals and labs: check patients, follow-up, coding and identifiers for research and AI, read-only, without data leaving.",
+      "A healthcare data readiness assessment checks patients, follow-up, coding and identifiers before research or AI use. READi runs read-only inside your network.",
     keywords: [
       "data readiness assessment",
       "data readiness assessment for AI",
