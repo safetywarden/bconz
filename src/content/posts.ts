@@ -19,7 +19,8 @@ export type PostSlug =
   | "india-biotech-lessons-us-china-race"
   | "omop-cdm-explained"
   | "mash-real-world-data"
-  | "data-monetization-in-healthcare";
+  | "data-monetization-in-healthcare"
+  | "missing-medical-imaging-data";
 
 export type Block =
   | { h2: string }
@@ -536,6 +537,40 @@ export const posts: Post[] = [
       {"text": "HIPAA Privacy Rule, 45 CFR 164.502(a)(5)(ii): sale of protected health information"},
       {"text": "UK Information Commissioner's Office: Royal Free – Google DeepMind trial failed to comply with data protection law (July 2017)"},
       {"text": "Digital Personal Data Protection Act, 2023 (India)"}
+    ],
+  },
+  {
+    slug: "missing-medical-imaging-data",
+    title: "The imaging data medical AI is missing, and where it might be hiding",
+    seoTitle: "The Imaging Data Medical AI Is Missing",
+    description:
+      "Four gaps in the imaging data behind medical AI: geography, scanners, reports and time. Why hospital archives could fill them, and what that takes.",
+    keywords: ["medical imaging data gaps", "medical imaging data for AI", "longitudinal imaging data", "imaging data with radiology reports", "under-represented populations medical AI", "hospital imaging archive research"],
+    category: "Healthcare AI",
+    published: "2026-12-15",
+    readingTime: "4 min read",
+    body: [
+      {"p": "Ask any team building imaging AI where their training data came from, and you'll often hear the same few names: a handful of large public datasets, mostly from hospitals in the US and Europe. They have moved the field forward enormously. They also [share a blind spot](/insights/public-medical-imaging-datasets-limits)."},
+      {"p": "A model learns the patients, scanners and habits of the places its data came from. Take it somewhere new, with different disease patterns, different machines and different ways of writing reports, and performance can drop in ways nobody saw coming. Regulators and hospital buyers know this, which is why \"how does it perform on populations like ours?\" is now one of the first questions a developer faces."},
+      {"p": "So it's worth asking: what kind of data is actually missing, and does it exist?"},
+      {"h2": "Four gaps worth talking about"},
+      {"ol": ["**Geography.** Large parts of the world, including the Middle East, South Asia and Africa, are barely represented in public imaging data. Disease prevalence, age profiles and even body habitus differ, and a model that hasn't seen them is guessing.", "**Scanners and settings.** Field strength, manufacturer, protocol and image quality all shift what a model sees. A dataset from a single vendor at a single site teaches a model that vendor and that site.", "**The report.** Pixels alone rarely tell you what was found. The radiologist's report turns an image into something you can label, search, validate against or use to train report-generation and vision-language models. Images without reports lose much of their value.", "**Time.** One scan is a snapshot. Repeat imaging of the same patient over years shows how disease progresses, how treatment works and whether a finding mattered. This kind of longitudinal data is among the hardest to find."]},
+      {"h2": "The archives already exist"},
+      {"p": "The data the field is missing often isn't missing at all. It sits in the archives of regional hospitals and imaging centres, years deep and almost entirely unused for research."},
+      {"p": "Think of what a busy imaging department produces in routine care: several types of scan, a radiologist's report alongside them, and patients who come back for repeat imaging. Those are the same things developers say they can't find. What's rare is turning them into something researchers can use."},
+      {"h2": "Volume is not the same as research-ready"},
+      {"p": "A large number of studies in a PACS, the system hospitals use to store scans, is a starting point, not a dataset. Before archive data can responsibly support research or AI, a few questions need good answers:"},
+      {"ul": ["**Is it properly de-identified?** Cleaning the DICOM header isn't enough. Names and dates also hide in text burned into the image, in free-text reports and in faces that can be reconstructed from head scans. [What full de-identification involves](/insights/de-identifying-medical-images).", "**Who has the right to share it?** Which institutions created it, what patients agreed to, what local law and ethics review say, and whether written agreements allow the intended use.", "**Can you build the cohort you need?** Modality, body region, age, normal versus abnormal, one study per patient or many: the archive has to be searchable at that level.", "**How good are the labels?** Free-text reports vary. Structured findings, pathology results or follow-up outcomes make a dataset far more useful.", "**Can you see it before you commit?** Sample cases are the fastest way to check image quality, report quality and fit."]},
+      {"p": "Get these right and a regional archive becomes one of the most valuable things a model developer can access. Get them wrong and it becomes a liability."},
+      {"h2": "Over to you"},
+      {"p": "We'd like to hear from people on both sides of this:"},
+      {"ul": ["**If you build imaging AI:** which populations, modalities or clinical questions are hardest to find data for today?", "**If you run a hospital or imaging centre:** what stops your archive from supporting research? Is it governance, de-identification, effort or something else?"]},
+      {"p": "At BCONZ we spend our days connecting these two groups, and we'll share what we learn. [Tell us what you think](/contact)."},
+    ],
+    references: [
+      {"text": "Kaushal A, Altman R, Langlotz C. Geographic distribution of US cohorts used to train deep learning algorithms. JAMA, 2020."},
+      {"text": "Zech JR, et al. Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. PLOS Medicine, 2018."},
+      {"text": "Schwarz CG, et al. Identification of anonymous MRI research participants with face-recognition software. New England Journal of Medicine, 2019."},
     ],
   },
 ];
