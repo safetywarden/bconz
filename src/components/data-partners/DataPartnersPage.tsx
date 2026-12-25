@@ -310,7 +310,7 @@ export function DataPartnersPage() {
             </Subheading>
             <p className="mt-4 text-base leading-7 text-slate-700">
               Our guide to <Link href="/insights/hospital-data-licensing-guide" className="font-semibold text-slate-950 underline underline-offset-4">healthcare data licensing</Link> explains the steps, from governance to revenue.
-              Hold an imaging archive? See how to <Link href="/data-partners/sell-medical-images" className="font-semibold text-slate-950 underline underline-offset-4">sell or license medical images for AI training</Link>.
+              Hold an imaging archive? See how to <Link href="/data-partners/sell-medical-images-ai-training" className="font-semibold text-slate-950 underline underline-offset-4">sell or license medical images</Link> for AI training.
             </p>
           </div>
 
