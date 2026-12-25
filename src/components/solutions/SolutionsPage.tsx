@@ -429,6 +429,9 @@ export function SolutionsPage() {
 
       <Section>
         <Container>
+          <p className="mx-auto mb-8 max-w-4xl text-center text-base leading-7 text-slate-700">
+            Read our guide to <Link href="/insights/external-validation-medical-ai" className="font-semibold text-slate-950 underline underline-offset-4">external validation of AI models</Link>.
+          </p>
           <div className="mx-auto max-w-4xl rounded-[2rem] border border-slate-200 bg-slate-950 p-10 text-center text-white shadow-sm">
             <p className="text-sm font-semibold uppercase tracking-[0.28em] text-teal-300">
               Let&apos;s Discuss Your Next Research Project

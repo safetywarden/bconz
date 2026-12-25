@@ -18,6 +18,7 @@ export type PublicRoute =
   | "/platform"
   | "/platform/readi"
   | "/platform/readi/dicom-de-identification"
+  | "/data-partners/sell-medical-images"
   | "/platform/pia"
   | "/platform/dia"
   | "/readi"
@@ -215,6 +216,18 @@ export const pageSeo: Record<PublicRoute, PageSeo> = {
       "healthcare data readiness",
       "data readiness checklist",
       "data governance readiness assessment",
+    ],
+  },
+  "/data-partners/sell-medical-images": {
+    path: "/data-partners/sell-medical-images",
+    title: "Sell or License Medical Images for AI Training",
+    description:
+      "For hospitals and imaging centres: how to license de-identified X-ray, CT, MRI and ultrasound images for AI training, and keep control of who uses them.",
+    keywords: [
+      "sell medical images for ai training",
+      "sell medical imaging data",
+      "license medical images",
+      "license dicom data for ai",
     ],
   },
   "/platform/readi/dicom-de-identification": {

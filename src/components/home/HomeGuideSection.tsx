@@ -27,6 +27,7 @@ const paths = [
     ],
     href: "/data-partners",
     link: "See the Data Collaboration Programme",
+    guide: { before: "New to this? Read our guide to ", text: "healthcare data licensing", href: "/insights/hospital-data-licensing-guide" },
   },
 ];
 
@@ -89,6 +90,11 @@ export function HomeGuideSection() {
                 <ol className="mt-5 list-decimal space-y-3 pl-5 text-base leading-7 text-slate-700">
                   {p.steps.map((s) => <li key={s}>{s}</li>)}
                 </ol>
+                {p.guide && (
+                  <p className="mt-5 text-base leading-7 text-slate-700">
+                    {p.guide.before}<Link href={p.guide.href} className={linkClass}>{p.guide.text}</Link>.
+                  </p>
+                )}
                 <Link href={p.href} className={`mt-6 inline-block ${linkClass}`}>{p.link} →</Link>
               </div>
             ))}
