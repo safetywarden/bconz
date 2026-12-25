@@ -98,6 +98,11 @@ const faqs = [
       "Yes. Each dataset is licensed from its data owner, directly or through BCONZ, for a defined research or development purpose, after a feasibility review confirms the cohort fits your study. BCONZ does not host the data; it is delivered under the licence. Datasets are not free downloads.",
   },
   {
+    question: "Who licenses clinical data or claims data?",
+    answer:
+      "Clinical data is usually licensed by hospitals, health systems, EHR data companies and partners such as BCONZ. Claims data usually comes from insurers, clearinghouses and claims data companies. BCONZ licenses de-identified US EHR data and medical imaging with reports. It doesn't currently offer claims data.",
+  },
+  {
     question: "Can BCONZ create custom cohorts?",
     answer:
       "Yes. We work with research teams and healthcare partners to define study cohorts from available data modalities while preserving governance and scientific fit.",

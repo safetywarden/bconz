@@ -308,6 +308,10 @@ export function DataPartnersPage() {
               academic, life sciences and healthcare AI teams. You decide what is shared and for what purpose; we do the
               work of making it research-ready and finding the teams who need it.
             </Subheading>
+            <p className="mt-4 text-base leading-7 text-slate-700">
+              Our guide to <Link href="/insights/hospital-data-licensing-guide" className="font-semibold text-slate-950 underline underline-offset-4">healthcare data licensing</Link> explains the steps, from governance to revenue.
+              Hold an imaging archive? See how to <Link href="/data-partners/sell-medical-images" className="font-semibold text-slate-950 underline underline-offset-4">sell or license medical images for AI training</Link>.
+            </p>
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

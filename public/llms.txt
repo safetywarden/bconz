@@ -25,6 +25,7 @@
 ## For hospitals and labs
 
 - [Data Collaboration Programme for Hospitals and Labs](https://www.bconz.com/data-partners): License de-identified healthcare data to vetted research and AI teams. BCONZ never hosts your data.
+- [Sell or License Medical Images for AI Training](https://www.bconz.com/data-partners/sell-medical-images): For hospitals and imaging centres: how to license de-identified X-ray, CT, MRI and ultrasound images for AI training, and keep control of who uses them.
 - [Responsible Data and Governance](https://www.bconz.com/responsible-data-governance)
 - [Responsible AI Principles](https://www.bconz.com/responsible-ai-principles)
 
@@ -33,9 +34,9 @@
 - [De-identifying medical images: why removing the DICOM header isn't enough](https://www.bconz.com/insights/de-identifying-medical-images)
 - [Free medical imaging datasets: where they fall short for commercial AI](https://www.bconz.com/insights/public-medical-imaging-datasets-limits)
 - [What 1,959 research papers say about missing healthcare data](https://www.bconz.com/insights/what-research-papers-say-about-missing-data)
-- [Licensing medical imaging data for AI: a buyer's checklist](https://www.bconz.com/insights/licensing-medical-imaging-data-checklist)
+- [Medical imaging data licensing: a buyer's checklist](https://www.bconz.com/insights/licensing-medical-imaging-data-checklist)
 - [External validation for medical AI: what a good test dataset looks like](https://www.bconz.com/insights/external-validation-medical-ai)
-- [Licensing de-identified hospital data for research: a guide for hospitals and labs](https://www.bconz.com/insights/hospital-data-licensing-guide)
+- [Healthcare data licensing: a guide for hospitals and labs](https://www.bconz.com/insights/hospital-data-licensing-guide)
 - [US–China Biotech Race: 7 Lessons for India](https://www.bconz.com/insights/india-biotech-lessons-us-china-race)
 - [OMOP CDM explained: what converting hospital data involves, and why buyers ask for it](https://www.bconz.com/insights/omop-cdm-explained)
 - [Finding MASH patients in real-world data: why diagnosis codes aren't enough](https://www.bconz.com/insights/mash-real-world-data)

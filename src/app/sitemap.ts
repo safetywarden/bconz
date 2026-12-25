@@ -19,6 +19,7 @@ const sitemapConfig: Record<
   "/platform": { changeFrequency: "monthly", priority: 0.9 },
   "/platform/readi": { changeFrequency: "monthly", priority: 0.8 },
   "/platform/readi/dicom-de-identification": { changeFrequency: "monthly", priority: 0.8 },
+  "/data-partners/sell-medical-images": { changeFrequency: "monthly", priority: 0.8 },
   "/platform/pia": { changeFrequency: "monthly", priority: 0.8 },
   "/platform/dia": { changeFrequency: "monthly", priority: 0.8 },
   "/readi": { changeFrequency: "monthly", priority: 0.8 },
