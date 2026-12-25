@@ -43,9 +43,9 @@ const steps = [
 ];
 
 const protections = [
-  "**File headers:** identifying DICOM fields and private tags are removed or replaced.",
-  "**Image pixels:** text burned into the image is found and blacked out. Images that can’t be confirmed clean are withheld.",
-  "**Reports:** names, dates and other identifiers are treated in a separate pass.",
+  "**File headers:** details that could identify a patient are removed or replaced.",
+  "**Image pixels:** images are checked for visible text, such as names and dates, which is covered before release. Images that can’t be confirmed clean are held back.",
+  "**Reports:** names, dates and other identifying details are treated separately.",
   "**Sign-off:** your own approver signs off each release.",
 ];
 
@@ -56,8 +56,8 @@ const payment = [
 
 const faqs = [
   {
-    q: "Can a hospital legally sell medical images?",
-    a: "It depends on your country, your patients’ consent and your right to the data. In the US, health information that meets the HIPAA de-identification standard is [no longer covered by the Privacy Rule](https://privacyruleandresearch.nih.gov/pr_08.asp). Other laws and contracts may still apply. In India, the Digital Personal Data Protection Act 2023 is relevant. Take legal advice before you license.",
+    q: "Can a hospital sell medical images?",
+    a: "Hospitals can usually license de-identified images for research and AI, rather than sell them outright. What is possible depends on your country, your patients’ consent and your own policies, so check with your own advisers before you start.",
   },
   {
     q: "How much are medical images worth?",
@@ -77,8 +77,6 @@ const faqs = [
   },
 ];
 
-const stripLinks = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
-
 const h2Class = "text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl";
 const pClass = "text-base leading-8 text-slate-700";
 const listClass = "space-y-3 pl-6 text-base leading-7 text-slate-700";
@@ -96,7 +94,7 @@ export default function Page() {
         { name: "Sell or license medical images", path }])} />
       <JsonLd id="ld-sell-images-service" data={serviceJsonLd(path, "Medical image licensing for AI training",
         "Medical imaging data licensing", "Hospitals and imaging centres")} />
-      <JsonLd id="ld-sell-images-faq" data={faqJsonLd(faqs.map((f) => ({ q: f.q, a: stripLinks(f.a) })))} />
+      <JsonLd id="ld-sell-images-faq" data={faqJsonLd(faqs)} />
       <main>
         <Section className="bg-slate-50">
           <Container>
@@ -190,8 +188,8 @@ export default function Page() {
                 </ul>
                 <p className={pClass}>{inline("See [how READi de-identifies DICOM images](/platform/readi/dicom-de-identification).")}</p>
                 <p className={pClass}>
-                  Licences also ban re-identification and passing the data on. We don’t license to sanctioned countries
-                  or to countries of concern under the US bulk sensitive data rule.
+                  Licences also ban re-identification and passing the data on. We don’t license to sanctioned or
+                  restricted countries.
                 </p>
               </section>
 
@@ -237,7 +235,7 @@ export default function Page() {
                 {faqs.map((f) => (
                   <details key={f.q} className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm">
                     <summary className="cursor-pointer text-base font-semibold text-slate-950 outline-none">{f.q}</summary>
-                    <p className="mt-4 text-sm leading-7 text-slate-600">{inline(f.a)}</p>
+                    <p className="mt-4 text-sm leading-7 text-slate-600">{f.a}</p>
                   </details>
                 ))}
               </div>
