@@ -42,6 +42,7 @@
 - [Finding MASH patients in real-world data: why diagnosis codes aren't enough](https://www.bconz.com/insights/mash-real-world-data)
 - [Data monetization in healthcare: what it means for hospitals](https://www.bconz.com/insights/data-monetization-in-healthcare)
 - [The imaging data medical AI is missing, and where it might be hiding](https://www.bconz.com/insights/missing-medical-imaging-data)
+- [DPDP Act for hospitals: a checklist for sharing patient data for research](https://www.bconz.com/insights/dpdp-act-for-hospitals)
 
 ## Optional
 

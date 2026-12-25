@@ -20,7 +20,8 @@ export type PostSlug =
   | "omop-cdm-explained"
   | "mash-real-world-data"
   | "data-monetization-in-healthcare"
-  | "missing-medical-imaging-data";
+  | "missing-medical-imaging-data"
+  | "dpdp-act-for-hospitals";
 
 export type Block =
   | { h2: string }
@@ -87,7 +88,7 @@ export const posts: Post[] = [
       { p: "Don't forget the files themselves: folder and file names often contain patient IDs or accession numbers." },
       { h2: "What the law expects" },
       { p: "In the United States, HIPAA offers two routes to de-identified data. Safe Harbor removes 18 types of identifiers; Expert Determination has a qualified expert confirm that the risk of re-identification is very small. Either way, the standard applies to everything in the dataset: headers, pixels and reports." },
-      { p: "In India, the Digital Personal Data Protection Act 2023 governs personal data, and what counts as adequately anonymised data is still being settled. Other countries have their own rules. In every case, the contract should state which method was used and who checked it." },
+      { p: "In India, the Digital Personal Data Protection Act 2023 governs personal data, and what counts as adequately anonymised data is still being settled ([what the DPDP Act means for hospitals](/insights/dpdp-act-for-hospitals)). Other countries have their own rules. In every case, the contract should state which method was used and who checked it." },
       { h2: "Questions to ask a data supplier" },
       { ol: [
         "Which de-identification profile did you apply to the DICOM headers, and with which options?",
@@ -323,7 +324,7 @@ export const posts: Post[] = [
       {"h2": "1. Is there demand for your data?"},
       {"p": "Data is most valuable when it fills a gap: a population under-represented in research, a region with little published data, long follow-up, images paired with reports, or a rare condition. Data from India and much of Asia, for example, is scarce in the public datasets most AI is trained on. Before investing, check who has published a need for data like yours. That's what [DIA](/platform/dia) does."},
       {"h2": "2. Governance comes first"},
-      {"ul": ["An institutional decision on whether and how data is shared.", "Ethics committee approval, or a waiver, for secondary use. Requirements vary by country.", "A check of what patients consented to.", "Compliance with data protection law, such as India's Digital Personal Data Protection Act 2023, HIPAA in the United States or GDPR in Europe. Take legal advice.", "A policy on permitted uses, for example no re-identification, no insurance underwriting and no onward resale."]},
+      {"ul": ["An institutional decision on whether and how data is shared.", "Ethics committee approval, or a waiver, for secondary use. Requirements vary by country.", "A check of what patients consented to.", "Compliance with data protection law, such as India's Digital Personal Data Protection Act 2023 ([DPDP Act checklist for hospitals](/insights/dpdp-act-for-hospitals)), HIPAA in the United States or GDPR in Europe. Take legal advice.", "A policy on permitted uses, for example no re-identification, no insurance underwriting and no onward resale."]},
       {"h2": "3. Know what you have"},
       {"p": "Make an inventory: which modalities and tests, which years, what volumes, how much has reports, what clinical data links to it and how consistent the coding is. Most archives are messier than expected, with missing reports, mixed formats and duplicate patients. A [data readiness assessment](/platform/readi) shows what the data can support before anyone promises it to a buyer."},
       {"h2": "4. De-identification"},
@@ -582,6 +583,56 @@ export const posts: Post[] = [
       {"text": "Kaushal A, Altman R, Langlotz C. Geographic distribution of US cohorts used to train deep learning algorithms. JAMA, 2020."},
       {"text": "Zech JR, et al. Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: a cross-sectional study. PLOS Medicine, 2018."},
       {"text": "Schwarz CG, et al. Identification of anonymous MRI research participants with face-recognition software. New England Journal of Medicine, 2019."},
+    ],
+  },
+  {
+    slug: "dpdp-act-for-hospitals",
+    title: "DPDP Act for hospitals: a checklist for sharing patient data for research",
+    seoTitle: "DPDP Act for Hospitals: Research Data Checklist",
+    description:
+      "DPDP Act for hospitals: the 13 May 2027 deadline, what the research exemption covers, penalties, and a checklist to finish before you share patient data.",
+    keywords: ["DPDP Act for hospitals", "DPDP Act for healthcare", "DPDP compliance checklist hospitals", "DPDP research exemption", "DPDP Rule 16", "health data sharing India", "patient data research consent India"],
+    category: "Data governance",
+    published: "2026-12-25",
+    readingTime: "5 min read",
+    body: [
+      {"p": "The main duties in India's Digital Personal Data Protection (DPDP) Act apply to hospitals from 13 May 2027. They cover notice, consent, security, breaches and patients' rights."},
+      {"p": "It also raises a question we hear from hospitals that want to support research: **can we still share data?** In many cases, yes. The Act has a research exemption, but it comes with conditions, and it doesn't replace ethics review. Here is what to settle first."},
+      {"h2": "When does the DPDP Act apply to hospitals?"},
+      {"ul": ["**13 November 2025:** the DPDP Rules, 2025 were notified and the Data Protection Board provisions took effect.", "**13 November 2026:** the rules for consent managers took effect.", "**13 May 2027:** the main duties take effect, along with the research exemption in Rule 16."]},
+      {"p": "In January 2026 the government floated a shorter timetable. We found no notified change as of December 2026, but check the current position before you plan around the date. Until May 2027, the older rules on sensitive personal data under the Information Technology Act continue to apply."},
+      {"h2": "Which patient data does the DPDP Act cover?"},
+      {"p": "The Act covers personal data in digital form, including paper records that are later scanned. Personal data means data about someone who can be identified by it or in relation to it. A hospital that decides why and how patient data is used is a \"data fiduciary\", and it stays responsible even when a vendor does the processing. There is no separate, stricter category for health data."},
+      {"p": "The Act doesn't define de-identified or anonymised data. If nobody can be identified, the data should fall outside the definition of personal data, but the Act gives no test for when that point is reached. Two things follow:"},
+      {"ul": ["Removing names isn't enough to assume the Act no longer applies. A rare diagnosis, a small town and an exact date can identify someone.", "De-identifying records is itself a use of identifiable data, so that step needs a legal basis too."]},
+      {"h2": "The DPDP research exemption: section 17(2)(b) and Rule 16"},
+      {"p": "Section 17(2)(b) of the Act and Rule 16 take processing for research, archiving or statistics outside the Act if three conditions are met:"},
+      {"ol": ["The processing is necessary for that purpose.", "The data isn't used to make a decision about a specific patient.", "The processing follows the standards in the Second Schedule to the Rules."]},
+      {"p": "In plain terms, those standards ask you to:"},
+      {"ul": ["process the data lawfully, and only for the research purpose", "use only the data the purpose needs", "make reasonable efforts to keep it accurate", "keep it only as long as the purpose or the law requires", "protect it with reasonable security safeguards, including when a vendor holds it", "be accountable: whoever decides the purpose and means answers for meeting the standards"]},
+      {"h2": "Where the research exemption stops"},
+      {"ul": ["**Decisions about individuals.** A study of outcomes across thousands of patients can fit. Using the same data to decide one patient's treatment or insurance does not.", "**Everything else the hospital does.** Care, billing and marketing data stay under the Act, even if the same records also feed a study.", "**Commercial research.** The Act doesn't say whether a company's product development counts as research. Don't assume it does. Take legal advice on the specific use, and write the purpose into the contract.", "**Other rules.** Ethics review, professional confidentiality and contracts still apply."]},
+      {"h2": "Ethics review still applies"},
+      {"p": "The Indian Council of Medical Research (ICMR) National Ethical Guidelines of 2017 apply to health research involving people and their data. They allow consent to be waived under certain conditions, but the ethics committee makes that decision. The hospital or the data buyer can't make it for them."},
+      {"p": "So a project can meet the DPDP exemption and still need ethics approval. Keep the two decisions separate, and keep a record of both."},
+      {"h2": "Sharing patient data outside India"},
+      {"p": "The Act allows personal data to be sent abroad unless the government restricts a country or territory, and the Rules let it set further conditions. Stricter rules in other Indian laws still apply. Before an international project starts, check for current restrictions, and ask whether the data needs to leave at all. With federated access, researchers run their analysis on your systems and take away only the results."},
+      {"h2": "DPDP penalties for hospitals"},
+      {"p": "Penalties run up to ₹250 crore for failing to take reasonable security safeguards, and up to ₹200 crore for failing to report a breach. Trust is harder to win back than a fine is to pay."},
+      {"h2": "DPDP compliance checklist for hospitals sharing research data"},
+      {"ol": ["**Map the data.** List the systems that hold patient data, who can reach them and which vendors process it.", "**Read your consent forms.** Find out what patients were told about research. For consent given before the Act applies, you'll need to give a fresh notice as soon as reasonably practicable.", "**Separate care from research.** Give each its own purpose, access rights and retention period.", "**Write a research data policy.** Say which uses you allow, which you refuse and who decides.", "**Set a de-identification standard.** Cover records, notes, images and reports, and record who checked each release. [What this involves for medical images](/insights/de-identifying-medical-images).", "**Update vendor contracts.** Pass on your security and breach-reporting duties.", "**Agree the route through the ethics committee,** including when a waiver can be requested.", "**Keep a file for each project.** Record the purpose, the legal basis, the ethics decision, the data shared and the end date."]},
+      {"h2": "Questions to ask anyone who wants your data"},
+      {"ul": ["What exactly is the research question, and which fields does it need?", "Will the results be used to make decisions about individual patients?", "Where will the data be held, and can the work be done without it leaving?", "Will you agree in writing not to re-identify patients or pass the data on?", "What happens to the data when the project ends?"]},
+      {"p": "A serious research partner will have answers ready. Our [guide to healthcare data licensing](/insights/hospital-data-licensing-guide) covers the contract side."},
+      {"h2": "Where to start"},
+      {"p": "Begin with the data map and the consent forms, because the other steps depend on them. [READi](/platform/readi) runs inside your own systems and shows what your data can support before anything is shared. Through the [BCONZ Data Collaboration Programme](/data-partners), you approve every buyer. [Talk to us](/contact) if you'd like to work through the checklist together."},
+      {"p": "This article is general information, not legal advice. Check the current text of the Act and Rules, and speak to a lawyer about your own situation."},
+    ],
+    references: [
+      {"text": "Digital Personal Data Protection Act, 2023 (India). India Code.", "url": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf"},
+      {"text": "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E), including Rule 16 and the Second Schedule. Gazette of India, 13 November 2025.", "url": "https://egazette.gov.in/WriteReadData/2025/267650.pdf"},
+      {"text": "Press Information Bureau. DPDP Rules, 2025 Notified. November 2025.", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf"},
+      {"text": "Indian Council of Medical Research. National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017.", "url": "https://ethics.ncdirindia.org/asset/pdf/ICMR_National_Ethical_Guidelines.pdf"},
     ],
   },
 ];
