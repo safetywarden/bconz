@@ -330,7 +330,7 @@ export const posts: Post[] = [
       {"p": "Headers, text burned into images, faces in head scans and free-text reports all need treatment ([our guide](/insights/de-identifying-medical-images)). Dates are usually shifted rather than removed, to keep timelines intact. The method should be documented and checked."},
       {"h2": "5. Choose a sharing model"},
       {"ul": ["**Licensing de-identified extracts.** The data leaves under a licence for a defined purpose and term.", "**Federated or remote access.** The data stays on your systems; researchers run analyses or train models without taking it away.", "**Working through a partner.** A partner finds buyers, handles contracts and delivery, and shares the licensing revenue with you."]},
-      {"p": "Each option trades control, effort and income differently. [How the main data monetization models compare](/insights/data-monetization-in-healthcare)."},
+      {"p": "Each option trades control, effort and income differently. [How the main data monetization models compare](/insights/data-monetization-in-healthcare). For imaging archives, see how to [sell or license medical images](/data-partners/sell-medical-images-ai-training)."},
       {"h2": "6. What you get back"},
       {"p": "Licensing revenue; research collaborations and co-authorship; a better-organised archive; and research that includes your patients' population. Set realistic expectations: income depends on demand for your specific data and builds over time."},
       {"h2": "7. Questions to ask any partner"},
@@ -541,7 +541,7 @@ export const posts: Post[] = [
       {"ul": ["de-identification that covers records, notes, images and reports, checked and documented ([what full image de-identification involves](/insights/de-identifying-medical-images))", "ethics approval or a waiver for secondary use, and a check of what patients consented to", "licences that name the permitted use, ban re-identification and onward transfer, and let you refuse a buyer", "transparency: being able to explain any arrangement to a patient or a journalist without embarrassment"]},
       {"h2": "Where to start"},
       {"ol": ["Find out whether there is demand for your data, and from whom.", "Assess what your data can actually support.", "Agree governance internally before talking to buyers.", "Choose a model: licensing, federated access, insights or a partner."]},
-      {"p": "The [BCONZ Data Collaboration Programme](/data-partners) works with hospitals, labs and imaging centres on all four: demand, readiness, de-identification and licensing, with a share of licensing revenue and your approval for every buyer."}
+      {"p": "The [BCONZ Data Collaboration Programme](/data-partners) works with hospitals, labs and imaging centres on all four: demand, readiness, de-identification and licensing, with a share of licensing revenue and your approval for every buyer. If you hold an imaging archive, see how to [sell or license medical images](/data-partners/sell-medical-images-ai-training)."}
     ],
     references: [
       {"text": "US Department of Health and Human Services: Guidance regarding methods for de-identification of protected health information under HIPAA", "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html"},

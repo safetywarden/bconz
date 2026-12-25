@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     return [
       // HARM was renamed READi; keep old links and search results working.
       { source: "/platform/harm", destination: "/platform/readi", permanent: true },
+      // First address of the medical image licensing page.
+      { source: "/data-partners/sell-medical-images", destination: "/data-partners/sell-medical-images-ai-training", permanent: true },
       // URLs from the old WordPress site (before the healthcare-data relaunch). They are still in
       // search indexes and backlinks; send them to the nearest current page instead of a 404.
       { source: "/contact-us", destination: "/contact", permanent: true },
