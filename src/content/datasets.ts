@@ -189,7 +189,7 @@ export const areas: DatasetArea[] = [
         ],
       },
     ],
-    related: ["what-research-papers-say-about-missing-data", "external-validation-medical-ai", "omop-cdm-explained"],
+    related: ["external-control-arm-fda-guidance", "what-research-papers-say-about-missing-data", "external-validation-medical-ai", "omop-cdm-explained"],
   },
   {
     slug: "nephrology",

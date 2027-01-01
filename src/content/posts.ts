@@ -21,7 +21,8 @@ export type PostSlug =
   | "mash-real-world-data"
   | "data-monetization-in-healthcare"
   | "missing-medical-imaging-data"
-  | "dpdp-act-for-hospitals";
+  | "dpdp-act-for-hospitals"
+  | "external-control-arm-fda-guidance";
 
 export type Block =
   | { h2: string }
@@ -633,6 +634,61 @@ export const posts: Post[] = [
       {"text": "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E), including Rule 16 and the Second Schedule. Gazette of India, 13 November 2025.", "url": "https://egazette.gov.in/WriteReadData/2025/267650.pdf"},
       {"text": "Press Information Bureau. DPDP Rules, 2025 Notified. November 2025.", "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf"},
       {"text": "Indian Council of Medical Research. National Ethical Guidelines for Biomedical and Health Research Involving Human Participants, 2017.", "url": "https://ethics.ncdirindia.org/asset/pdf/ICMR_National_Ethical_Guidelines.pdf"},
+    ],
+  },
+  {
+    slug: "external-control-arm-fda-guidance",
+    title: "External control arms: FDA guidance and what it asks of real-world data",
+    seoTitle: "External Control Arm: FDA Guidance and Checklist",
+    description:
+      "What an external control arm is, how it differs from a synthetic control arm, what FDA guidance asks of the data, and a ten-question dataset checklist.",
+    keywords: ["external control arm", "external control arm FDA guidance", "externally controlled trials", "external control arm vs synthetic control arm", "external control arm study design", "synthetic control arm", "real world data external control", "natural history data rare disease"],
+    category: "Real-world data",
+    published: "2027-01-01",
+    readingTime: "7 min read",
+    body: [
+      {"p": "An external control arm is a comparison group made up of patients from outside the trial. It is used when randomising patients to a placebo or standard care isn't practical: the disease is too rare, or the outlook without treatment is so poor that few patients would accept the control arm."},
+      {"p": "The idea is simple. Getting a regulator to rely on the result is not. **Most of the difficulty is in the data, and much of it is settled before the trial enrols anyone.** Here is what the US Food and Drug Administration (FDA) has said, and what it means when you're choosing a dataset."},
+      {"h2": "What is an external control arm?"},
+      {"p": "An external control arm can come from an earlier period or the same period as the trial. The patients can come from a previous clinical trial, a disease registry, or real-world data such as electronic health records (EHRs)."},
+      {"p": "It isn't new. A review of FDA decisions from 2000 to 2019 found 45 approvals where the agency accepted external control data. The most common source, at 44%, was retrospective natural history data, which includes reviews of patient records."},
+      {"h2": "External control arm vs synthetic control arm"},
+      {"p": "The two terms overlap. \"External control arm\" is the wider term and the one the FDA guidance uses. \"Synthetic control arm\" is used loosely, often for a control group built from existing patient data with statistical matching or weighting. If a supplier offers a synthetic control arm, ask how it was built and whether it rests on real patient records."},
+      {"h2": "What the FDA guidance says about external control arms"},
+      {"p": "The main document is the FDA's draft guidance on externally controlled trials, published in February 2023. As of December 2026 it is still a draft, so it shows the agency's thinking but isn't binding. It covers controls built from patient-level data, not comparisons with published averages."},
+      {"p": "In June 2026 the FDA also issued a revised draft of its guidance on substantial evidence of effectiveness. It accepts that externally controlled trials can show a drug works in certain circumstances, but warns that they often carry a high potential for bias. It describes when they are most persuasive:"},
+      {"ul": ["the natural history of the disease is well understood", "the external patients closely resemble the trial patients", "other treatments are similar in both groups", "the endpoint is objective, meaningful and measured in a comparable way", "follow-up starts at a comparable point", "the effect, specified in advance, is so large that bias alone is unlikely to explain it"]},
+      {"p": "The reverse also holds. If a disease varies widely from patient to patient, or its course without treatment is poorly understood, an external control is a weak choice. The 2023 draft also advises against using one in a non-inferiority trial."},
+      {"p": "Europe is moving too. The European Medicines Agency has finalised a concept paper for a reflection paper on external controls, so more detailed European advice should follow."},
+      {"h2": "An external control arm example: eflornithine"},
+      {"p": "In December 2023 the FDA approved eflornithine (Iwilfin) for certain patients with high-risk neuroblastoma, a rare childhood cancer, based on an externally controlled trial. The main analysis matched 90 treated patients with 270 external controls. The risk of relapse, progression or another event was about half that of the control group (hazard ratio 0.48)."},
+      {"p": "Two details are easy to miss. The controls came from an earlier clinical trial, not from routine care, so their data had been collected to a protocol. And because of the design, the result was tested again with other methods and subgroups. The event-free survival estimates stayed in the same direction, from 0.43 to 0.59, though not every confidence interval excluded no effect."},
+      {"p": "Routine-care data can be used as well, but it has more to prove."},
+      {"h2": "Where real-world data tends to fall short"},
+      {"ul": ["**Time zero.** Follow-up has to start at an equivalent moment in both groups. If treated patients had to survive long enough to start the drug and controls didn't, the drug looks better than it is. This is called immortal time bias.", "**Eligibility.** Trial criteria often rely on scores, biomarkers or scans that routine records don't hold. If you can't apply the criteria to the external patients, you can't show the groups are alike.", "**Confounders.** Disease severity, earlier treatment and other illnesses all affect outcomes. Statistical methods can adjust only for what was recorded.", "**Outcomes.** A trial measures at fixed visits. A clinic measures when the patient turns up. Objective events such as death are easier to compare than symptom scores.", "**Standard of care.** Treatment changes over time and between countries. Older or foreign controls may have had different care.", "**Missing data.** A test that isn't in the record may not have been done, or may have been done elsewhere. The two mean different things."]},
+      {"h2": "Study design: choose the control before you see the results"},
+      {"p": "The 2023 draft is firm on this. The protocol should be final before the trial starts, including the source of the external control and how it will be analysed. The FDA advises against running a single-arm trial first and looking for a comparison group afterwards."},
+      {"p": "It also asks sponsors to talk to the relevant review division early, and to explain why the proposed data is fit for the purpose. In practice, checking whether a dataset is suitable is part of planning the trial."},
+      {"h2": "Can de-identified data be used?"},
+      {"p": "This question needs care. In December 2025 the FDA said it would accept real-world evidence for certain medical device submissions without always requiring identifiable patient-level data. For drugs and biologics, it said only that it intends to consider a similar update. We found no such change as of December 2026."},
+      {"p": "For drugs, the 2023 draft expects marketing applications to include patient-level data for both arms. It also expects the FDA to be able to see source records for the external arm on inspection or on request. De-identified records can still be patient-level, but access to the source is a separate matter. Settle three things with the data supplier at the start:"},
+      {"ul": ["whether the licence lets you submit patient-level data to a regulator", "whether the originating hospital can trace a record back to its source, and would do so for an inspection", "how each change to the data, from extraction to analysis, is documented"]},
+      {"p": "If the answer to any of these is no, the data may still help you understand the disease, plan the sample size or choose endpoints. It is a poor basis for a pivotal comparison."},
+      {"h2": "External control arm checklist: ten questions to ask of a dataset"},
+      {"ol": ["How many patients remain after every eligibility criterion is applied?", "Can time zero be defined the same way as in the trial?", "Are the main prognostic factors recorded, and for what share of patients?", "Is the primary endpoint captured, how often, and by what method?", "How long is follow-up, and why do patients drop out of the record?", "Which years and countries does it cover, and was the standard of care the same?", "Are other treatments recorded with dates and doses?", "Can deaths and care received elsewhere be captured?", "Does the licence allow submission to regulators?", "Can records be traced to source if an inspector asks?"]},
+      {"p": "Ask for counts on the first question before anything else. Large datasets often shrink to a small group once real trial criteria are applied."},
+      {"h2": "Where to start"},
+      {"p": "An external control arm is one use of real-world data, and the most demanding. Natural history studies and feasibility counts ask less of the data and are often the sensible first step. Many of the same checks apply when [testing a medical AI model on outside data](/insights/external-validation-medical-ai), and [a common data model such as OMOP](/insights/omop-cdm-explained) can make criteria easier to apply across hospitals."},
+      {"p": "BCONZ licenses governed, de-identified US EHR data, including [neurology](/data/neurology) and [kidney disease](/data/nephrology) datasets. If you're weighing up an external control, [tell us your criteria](/request-data) and we'll help you check what the data can and can't support."},
+      {"p": "This article is general information, not regulatory advice."},
+    ],
+    references: [
+      {"text": "US Food and Drug Administration. Considerations for the Design and Conduct of Externally Controlled Trials for Drug and Biological Products. Draft guidance, February 2023.", "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-design-and-conduct-externally-controlled-trials-drug-and-biological-products"},
+      {"text": "US Food and Drug Administration. Demonstrating Substantial Evidence of Effectiveness for Human Drug and Biological Products. Revised draft guidance, June 2026.", "url": "https://www.fda.gov/media/133660/download"},
+      {"text": "US Food and Drug Administration. FDA approves eflornithine for adult and pediatric patients with high-risk neuroblastoma. December 2023.", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-eflornithine-adult-and-pediatric-patients-high-risk-neuroblastoma"},
+      {"text": "US Food and Drug Administration. FDA Eliminates Major Barrier to Using Real-World Evidence in Drug and Device Application Reviews. December 2025.", "url": "https://www.fda.gov/news-events/press-announcements/fda-eliminates-major-barrier-using-real-world-evidence-drug-and-device-application-reviews"},
+      {"text": "Jahanshahi M, et al. The Use of External Controls in FDA Regulatory Decision Making. Therapeutic Innovation & Regulatory Science, 2021.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8332598"},
+      {"text": "European Medicines Agency. Development of a reflection paper on the use of external controls for evidence generation in regulatory decision-making.", "url": "https://www.ema.europa.eu/en/development-reflection-paper-use-external-controls-evidence-generation-regulatory-decision-making-scientific-guideline"},
     ],
   },
 ];
